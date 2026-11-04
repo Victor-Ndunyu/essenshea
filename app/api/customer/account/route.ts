@@ -5,6 +5,7 @@ import {
   cleanCustomerText,
   requestHasSameOrigin,
 } from '../../../../lib/customer-auth';
+import { mpesaEnabled } from '../../../../lib/mpesa';
 import { rewardLabel } from '../../../../lib/eco-rewards';
 import { getSupabaseAdmin } from '../../../../lib/supabase-admin';
 
@@ -28,7 +29,7 @@ export async function GET(req: NextRequest) {
       .maybeSingle(),
     supabase
       .from('orders')
-      .select('id, reference, status, payment_status, fulfilment_method, delivery_location, created_at, order_items(title, quantity, price_text)')
+      .select('id, reference, status, payment_status, total_amount, fulfilment_method, delivery_location, created_at, order_items(title, quantity, price_text)')
       .eq('customer_user_id', auth.user.id)
       .order('created_at', { ascending: false })
       .limit(30),
@@ -80,7 +81,7 @@ export async function GET(req: NextRequest) {
       delivery_notes: null,
       marketing_consent: false,
     },
-    orders: orders || [],
+    orders: (orders || []).map(order => ({ ...order, mpesaEnabled: mpesaEnabled() })),
     rewards,
   });
   return attachRefreshedCustomerSession(response, auth);

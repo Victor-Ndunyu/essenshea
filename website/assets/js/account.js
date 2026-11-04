@@ -243,6 +243,42 @@ function renderOrders(orders, highlightReference) {
     detail.className = 'body-sm';
     detail.textContent = 'Fulfilment: ' + statusLabel(order.fulfilment_method) + ' · Payment: ' + statusLabel(order.payment_status);
     card.append(header, items, detail);
+    if (['awaiting_payment','failed'].includes(order.payment_status) && Number(order.total_amount) > 0 &&
+        !['cancelled','completed'].includes(order.status) && !order.mpesaEnabled) {
+      const manual = document.createElement('p');
+      manual.textContent = 'Total due: KES ' + order.total_amount + '. M-PESA Pay Bill: 516600. Account: 5776755002. Alternatively, Send Money to 0712964941 (Grace Maina). Use one method only. Share your M-PESA receipt and order reference with Essenshea for verification.';
+      card.append(manual);
+    }
+    if (order.mpesaEnabled && ['awaiting_payment', 'failed'].includes(order.payment_status) &&
+        !['cancelled','completed'].includes(order.status) && Number.isInteger(Number(order.total_amount)) && Number(order.total_amount) > 0) {
+      const phone = document.createElement('input');
+      phone.type = 'tel';
+      phone.placeholder = 'M-PESA phone number';
+      phone.setAttribute('aria-label', phone.placeholder);
+      const message = document.createElement('p');
+      message.setAttribute('role','status');
+      const pay = document.createElement('button');
+      const check = document.createElement('button');
+      pay.textContent = 'Pay KES ' + order.total_amount + ' with M-PESA';
+      check.textContent = 'Check payment';
+      [pay, check].forEach(button => {
+        button.type = 'button';
+        button.addEventListener('click', async () => {
+          pay.disabled = check.disabled = true;
+          try {
+            const response = await fetch('/api/payments/mpesa', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ order: order.id, phone: phone.value, amount: Number(order.total_amount), action: button === pay ? 'pay' : 'check' }),
+            });
+            const result = await response.json();
+            message.textContent = result.message || result.error || 'Please refresh and try again.';
+            if (response.ok && /confirmed the payment|Payment confirmed/.test(message.textContent)) await refreshOrderHistory();
+          } catch { message.textContent = 'Connection interrupted. Check payment before trying again.'; }
+          finally { pay.disabled = check.disabled = false; }
+        });
+      });
+      card.append(phone, pay, check, message);
+    }
     root.append(card);
   });
 }
