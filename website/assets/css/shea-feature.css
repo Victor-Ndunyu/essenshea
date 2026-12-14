@@ -1,0 +1,64 @@
+/* Homepage product plate. Keep the caption outside the photograph. */
+.hero:has(.shea-feature) .display-xl {
+  font-size: clamp(3rem, 7vw, 6.7rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+.hero:has(.shea-feature) .display-xl em { display: block; }
+.hero .hero__actions { align-items: center; column-gap: 24px; }
+.hero .blend-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .35em;
+  text-decoration-color: var(--gold);
+}
+.shea-feature {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.shea-photo {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 656 / 825;
+  background: var(--card);
+  border-radius: 42% 42% 4px 4px;
+}
+.shea-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shea-caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--ink-border);
+  font-size: .95rem;
+  line-height: 1.2;
+}
+.shea-caption strong { margin-right: auto; font: 600 clamp(1.3rem, 2vw, 1.75rem)/1.08 var(--font-display); }
+.shea-caption span { white-space: nowrap; }
+.shea-caption span:last-child { font-size: 1.5rem; }
+.hero a:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+.hero .blend-link:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .shea-photo img { transition: transform .55s ease-out; }
+  .shea-feature:is(:hover, :focus-visible) img { transform: scale(1.035); }
+}
+@media (max-width: 960px) {
+  .hero:has(.shea-feature) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .shea-feature, .hero:has(.shea-feature) .hero__content { max-width: 560px; margin-inline: auto; width: 100%; }
+  .hero:has(.shea-feature) .display-xl { font-size: clamp(2.65rem, 13vw, 4.8rem); max-width: none; }
+  .hero:has(.shea-feature) .hero__copy { margin-block: 16px 20px; }
+}
+@media (max-width: 560px) {
+  .hero:has(.shea-feature) .hero__actions { justify-content: center; row-gap: 2px; }
+  .hero:has(.shea-feature) .hero__actions .btn { flex-basis: 100%; }
+  .shea-photo { border-radius: 30% 30% 4px 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero__content, .hero .hero__content > * { animation: none; opacity: 1; transform: none; }
+}
