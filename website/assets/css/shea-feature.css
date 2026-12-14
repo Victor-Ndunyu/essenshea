@@ -1,8 +1,19 @@
-/* Homepage product plate. Keep the caption outside the photograph. */
+/* Fit the photograph and its caption alongside the shopping actions. */
+.hero:has(.shea-feature) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .94fr);
+  padding-block: clamp(28px, 5svh, 64px) clamp(36px, 6svh, 72px) !important;
+  gap: clamp(32px, 5vw, 76px);
+  align-items: center;
+}
+.hero:has(.shea-feature)::after { display: none; }
+.hero:has(.shea-feature) .hero__content { min-width: 0; padding: 0; }
+.hero:has(.shea-feature) .hero__copy { margin-block: 22px 26px; max-width: 44ch; }
 .hero:has(.shea-feature) .display-xl {
-  font-size: clamp(3rem, 7vw, 6.7rem);
+  font-size: clamp(3rem, 6.75vw, 6.4rem);
   line-height: 1;
-  text-wrap: balance;
+  max-width: none;
+  margin: 14px 0 0;
+  text-wrap: pretty;
 }
 .hero:has(.shea-feature) .display-xl em { display: block; }
 .hero .hero__actions { align-items: center; column-gap: 24px; }
@@ -25,16 +36,17 @@
 .shea-photo {
   display: block;
   overflow: hidden;
-  aspect-ratio: 656 / 825;
+  aspect-ratio: 1.08;
+  max-height: clamp(355px, calc(100svh - 265px), 600px);
   background: var(--card);
-  border-radius: 42% 42% 4px 4px;
+  border-radius: clamp(70px, 9vw, 144px) 16px 16px 16px;
 }
-.shea-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shea-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 .shea-caption {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding-block: 14px;
+  padding-block: 12px;
   border-bottom: 1px solid var(--ink-border);
   font-size: .95rem;
   line-height: 1.2;
@@ -49,15 +61,17 @@
   .shea-feature:is(:hover, :focus-visible) img { transform: scale(1.035); }
 }
 @media (max-width: 960px) {
-  .hero:has(.shea-feature) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .hero:has(.shea-feature) { grid-template-columns: minmax(0, 1fr);
+    padding-block: 42px 32px !important;
+    gap: 22px; }
   .shea-feature, .hero:has(.shea-feature) .hero__content { max-width: 560px; margin-inline: auto; width: 100%; }
-  .hero:has(.shea-feature) .display-xl { font-size: clamp(2.65rem, 13vw, 4.8rem); max-width: none; }
+  .hero:has(.shea-feature) .display-xl { font-size: clamp(2.5rem, 13.5vw, 4.8rem); max-width: none; }
   .hero:has(.shea-feature) .hero__copy { margin-block: 16px 20px; }
 }
 @media (max-width: 560px) {
   .hero:has(.shea-feature) .hero__actions { justify-content: center; row-gap: 2px; }
   .hero:has(.shea-feature) .hero__actions .btn { flex-basis: 100%; }
-  .shea-photo { border-radius: 30% 30% 4px 4px; }
+  .shea-photo { border-radius: 64px 12px 12px 12px; aspect-ratio: 1.14; max-height: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero .hero__content, .hero .hero__content > * { animation: none; opacity: 1; transform: none; }
