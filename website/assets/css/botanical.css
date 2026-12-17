@@ -185,3 +185,15 @@ body #shop-products-grid .product-card__actions button.product-open { line-heigh
   body .shop-hero .shop-hero__actions { margin:0; }
   body #shop-products-grid .product-card__content h3 { font-size:1.22rem; }
 }
+@media (max-width:760px) {
+  body:has(#shop-products) .page-shell .topbar { position:fixed; inset:0 0 auto; width:100%; height:76px; min-height:76px; padding:8px var(--edge); transform:none!important; z-index:100; }
+  body:has(#shop-products) .page-shell { padding-top:76px!important; }
+  body:has(#shop-products) #agent-widget #agent-launcher {
+    position:fixed!important; inset:16px calc(var(--edge) + 56px) auto auto!important;
+    display:flex; width:44px; min-width:44px; height:44px; padding:0; z-index:101;
+  }
+  body:has(#shop-products) #agent-launcher .agent-launcher-text { display:none; }
+  body:has(#shop-products) #agent-launcher .agent-launcher-mark { width:36px; height:36px; }
+  body:has(#shop-products) .topbar:has(.topnav.is-open) ~ main { isolation:isolate; }
+  body:has(#shop-products) #agent-panel { z-index:102; }
+}
