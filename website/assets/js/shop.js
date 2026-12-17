@@ -476,6 +476,7 @@ function restoreCart() {
   try {
     const saved = JSON.parse(localStorage.getItem('essenshea_cart') || '[]');
     if (!Array.isArray(saved)) return;
+    cart.length = 0;
     saved.forEach(function(savedItem) {
       const product = shopProducts.find(function(item) { return item.id === savedItem.id; });
       if (!product) return;
@@ -706,7 +707,8 @@ function openProductModal(productId) {
     : '';
   modalAction.textContent = 'Add to request';
   modalAction.dataset.id = product.id;
-  modalReturnFocus = document.activeElement;
+  if (productModal.classList.contains('hidden')) modalReturnFocus = document.activeElement;
+  productModal.querySelectorAll('.modal-body,.product-detail-content').forEach(el => el.scrollTop = 0);
   productModal.classList.remove('hidden');
   productModal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
@@ -743,9 +745,10 @@ function addToCart(productId) {
   if (!product) return;
   trackShopEvent('request_item_added', { productSlug: product.slug, categorySlug: product.categorySlug, metadata: { source: 'shop' } });
 
-  const existing = cart.find(function(item) { return item.id === productId; });
+  restoreCart();
+  const existing = cart.find(function(item) { return item.id === product.id; });
   if (existing) {
-    existing.quantity += 1;
+    existing.quantity = Math.min(20, existing.quantity + 1);
   } else {
     cart.push({ ...product, quantity: 1 });
   }
@@ -893,8 +896,10 @@ document.addEventListener('click', function(event) {
     closeProductModal();
     return;
   }
-  const button = event.target.closest('button');
+  const photo = event.target.closest('.product-card > img');
+  const button = photo ? photo.parentElement.querySelector('.product-open') : event.target.closest('button');
   if (!button) return;
+  if (photo) button.focus({preventScroll:true});
 
   if (button.classList.contains('product-open')) {
     openProductModal(button.dataset.id);
@@ -926,6 +931,7 @@ document.addEventListener('click', function(event) {
     removeFromCart(button.dataset.id);
   }
 
+  if (event.composedPath().some(node => node.id === 'cart-popup')) return;
   if (button.dataset.cartAction === 'increase') changeCartQuantity(button.dataset.id, 1);
   if (button.dataset.cartAction === 'decrease') changeCartQuantity(button.dataset.id, -1);
 

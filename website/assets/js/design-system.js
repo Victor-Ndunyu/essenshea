@@ -11,7 +11,9 @@
 
   const updateScrollState = () => {
     const scrollTop = window.scrollY || root.scrollTop;
-    if (header) {
+    if (header && header.matches('.topbar')) {
+      header.classList.toggle('is-scrolled', scrollTop > 24);
+    } else if (header) {
       const moved = scrollTop - previousScrollTop;
       const isPastTop = scrollTop > 24;
       header.classList.toggle('is-scrolled', isPastTop);

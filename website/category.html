@@ -12,7 +12,7 @@
   <link rel="icon" href="/assets/images/star-mark.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/assets/css/style-new.css" />
   <link rel="stylesheet" href="/assets/css/luxury-refinement.css?v=28" />
-  <link rel="stylesheet" href="/assets/css/botanical.css?v=5" />
+  <link rel="stylesheet" href="/assets/css/botanical.css?v=7" />
 </head>
 <body>
   <div class="page-shell">
@@ -32,6 +32,7 @@
         <a href="/eco-rewards">Eco-Rewards</a>
         <a href="/about">About</a>
         <a href="/#contact">Contact</a>
+        <a href="/account">My account</a>
       </nav>
     </header>
 
@@ -61,7 +62,7 @@
         <p class="body-sm" style="max-width:640px">Every product is priced and fulfilled by Essenshea. Some items are available now; made-to-order items will be reviewed before pricing and shipping are confirmed.</p>
       </section>
 
-      <div id="category-modal" class="modal-overlay hidden" aria-hidden="true" role="dialog" aria-modal="true">
+      <div id="category-modal" class="modal-overlay hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="category-modal-title">
         <div class="modal-card">
           <div class="modal-header">
             <h2 id="category-modal-title"></h2>
@@ -69,8 +70,10 @@
           </div>
           <div class="modal-body">
             <img id="category-modal-image" class="modal-image" src="" alt="" />
+          <div class="product-detail-content">
+            <div id="category-modal-details" class="product-detail-facts"></div>
             <p id="category-modal-description" class="modal-description"></p>
-            <p id="category-modal-details" class="modal-details"></p>
+          </div>
           </div>
           <div class="modal-footer">
             <a id="category-modal-order" class="btn btn--sm btn--primary" href="/shop">Order this product</a>
@@ -105,9 +108,9 @@
     </footer>
   </div>
 
-  <script src="/assets/js/design-system.js?v=11"></script>
+  <script src="/assets/js/design-system.js?v=13"></script>
   <script src="/assets/js/agent-config.js"></script>
-  <script src="/assets/js/agent.js?v=8"></script>
+  <script src="/assets/js/agent.js?v=10"></script>
   <script>
 var categoryModal = document.getElementById('category-modal');
 var categoryModalTitle = document.getElementById('category-modal-title');
@@ -220,7 +223,9 @@ function openCategoryProductModal(productSlug) {
   categoryModalDescription.textContent = [product.description, product.size ? 'Size: ' + product.size : '', Array.isArray(product.bestFor) && product.bestFor.length ? 'Best for: ' + product.bestFor.join(', ') : '', Array.isArray(product.benefits) && product.benefits.length ? 'Product notes: ' + product.benefits.join('; ') : '', product.ingredients ? 'Ingredients: ' + product.ingredients : '', Array.isArray(product.variants) && product.variants.length ? 'Size prices: ' + product.variants.map(function(item) { return item.size + ': ' + item.price; }).join('; ') : ''].filter(Boolean).join('\n\n');
   var available = !product.availableByOrder && typeof product.priceValue === 'number' && !(typeof product.stock === 'number' && product.stock <= 0);
   var stockText = typeof product.stock === 'number' ? 'In stock: ' + product.stock : 'Stock pending';
-  categoryModalDetails.textContent = (product.price || 'Price on request') + ' \u00B7 ' + categoryAvailability(product) + ' \u00B7 ' + stockText + ' \u00B7 ' + (available ? 'Seller will ship or confirm pickup options.' : 'Seller will review and confirm pricing and availability.');
+  categoryModalDetails.innerHTML = [['Price', product.price || 'Price on request'], ['Availability', categoryAvailability(product)]]
+    .map(function(pair) { return '<div><span>' + pair[0] + '</span><strong>' + categoryEscape(pair[1]) + '</strong></div>'; }).join('');
+  categoryModalDescription.textContent += '\n\n' + stockText + '. ' + (available ? 'We will confirm pickup or delivery.' : 'We will confirm pricing and availability.');
   if (categoryModalOrder) categoryModalOrder.href = '/shop?product=' + encodeURIComponent(product.slug);
   categoryModal.classList.remove('hidden');
   categoryModal.setAttribute('aria-hidden', 'false');
@@ -233,7 +238,9 @@ function closeCategoryProductModal() {
 }
 
 function handleCategoryProductClick(event) {
-  var btn = event.target.closest('.category-product-open');
+  var photo = event.target.closest('.category-product-card > img');
+  var btn = photo ? photo.parentElement.querySelector('.category-product-open') : event.target.closest('.category-product-open');
+  if (photo) btn.focus({preventScroll:true});
   if (btn) openCategoryProductModal(btn.getAttribute('data-product'));
 }
 

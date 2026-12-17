@@ -46,9 +46,8 @@ function createAgentMarkup() {
   wrapper.innerHTML = `
     <button id="agent-launcher" class="agent-launcher" aria-label="Toggle Essenshea assistant">
       <span class="agent-launcher-mark" aria-hidden="true"><img src="/assets/images/angel-assistant.svg?v=2" alt="" /></span>
-      <span class="agent-launcher-text">Ask Essenshea</span>
     </button>
-    <aside id="agent-panel" class="agent-panel hidden" aria-hidden="true">
+    <aside id="agent-panel" role="dialog" aria-label="Essenshea assistant" class="agent-panel hidden" aria-hidden="true">
       <div class="agent-header">
         <div>
           <p class="eyebrow">Essenshea Assistant</p>
@@ -123,6 +122,7 @@ function setAgentPanelVisible(visible) {
   const launcher = document.getElementById('agent-launcher');
   if (!panel || !launcher) return;
   if (visible) {
+    document.querySelector('#cart-popup:not(.hidden) #cart-popup-close')?.click();
     panel.classList.remove('hidden');
     panel.setAttribute('aria-hidden', 'false');
     launcher.classList.add('agent-launcher--active');
@@ -520,7 +520,7 @@ function createCartWidgetMarkup() {
     + '<span id="cart-badge" class="cart-widget__badge">0</span>'
     + '</button>'
     + '<div id="site-notice" class="site-notice hidden" role="status" aria-live="polite"></div>'
-    + '<aside id="cart-popup" class="cart-popup hidden" aria-hidden="true">'
+    + '<aside id="cart-popup" role="dialog" aria-label="Your request list" class="cart-popup hidden" aria-hidden="true">'
     + '<div class="cart-popup-header">'
     + '<h2>Your request list</h2>'
     + '<button id="cart-popup-close" class="cart-popup-close" aria-label="Close">&times;</button>'
@@ -591,6 +591,12 @@ function updateCartWidget() {
   }
 }
 
+function cartText(value) {
+  const node = document.createElement('span');
+  node.textContent = value || '';
+  return node.innerHTML.replaceAll('"', '&quot;');
+}
+
 function renderCartPopup() {
   var cart = loadCartFromStorage();
   var body = document.getElementById('cart-popup-body');
@@ -612,14 +618,15 @@ function renderCartPopup() {
   body.innerHTML = cart.map(function(item) {
     return '<div class="cart-item">'
       + '<div class="cart-item__info">'
-      + '<strong>' + item.quantity + 'x ' + item.title + '</strong>'
-      + '<span>' + (item.statusText || (item.available ? 'Available - will be prepared for shipment.' : 'Made to order - will be queued and scheduled.')) + '</span>'
+      + '<strong>' + cartText(item.title) + '</strong>'
+      + '<b>' + (typeof item.unitPrice === 'number' ? 'KSh ' + (item.quantity * item.unitPrice).toLocaleString('en-KE') : 'Price on request') + '</b>'
+      + '<span>' + (cartText(item.statusText) || (item.available ? 'Available - will be prepared for shipment.' : 'Made to order - will be queued and scheduled.')) + '</span>'
       + '</div>'
       + '<div class="cart-item__actions">'
-      + '<button class="cart-quantity" type="button" data-cart-action="decrease" data-id="' + item.id + '" aria-label="Remove one">&minus;</button>'
+      + '<button class="cart-quantity" type="button" data-cart-action="decrease" data-id="' + cartText(item.id) + '" aria-label="Remove one">&minus;</button>'
       + '<span>' + item.quantity + '</span>'
-      + '<button class="cart-quantity" type="button" data-cart-action="increase" data-id="' + item.id + '" aria-label="Add one more">+</button>'
-      + '<button class="btn btn--sm btn--secondary cart-popup-remove" type="button" data-id="' + item.id + '">Remove</button>'
+      + '<button class="cart-quantity" type="button" data-cart-action="increase" data-id="' + cartText(item.id) + '" aria-label="Add one more">+</button>'
+      + '<button class="btn btn--sm btn--secondary cart-popup-remove" type="button" data-id="' + cartText(item.id) + '">Remove</button>'
       + '</div>'
       + '</div>';
   }).join('');
@@ -747,6 +754,7 @@ function initializeCartWidget() {
         popup.classList.add('hidden');
         popup.setAttribute('aria-hidden', 'true');
       } else {
+        setAgentPanelVisible(false);
         popup.classList.remove('hidden');
         popup.setAttribute('aria-hidden', 'false');
       }
@@ -838,3 +846,44 @@ function initializeCartWidget() {
 initializeCartWidget();
 connectCustomerExperience();
 window.addEventListener('essenshea-account-change', connectCustomerExperience);
+
+for (const [id, trigger, close] of [
+  ['cart-popup','cart-widget','cart-popup-close'],
+  ['agent-panel','agent-launcher','agent-close'],
+  ['category-modal',null,'category-modal-close']
+]) {
+  const panel = document.getElementById(id);
+  if (!panel) continue;
+  if (id === 'category-modal') document.body.appendChild(panel);
+  const opener = document.getElementById(trigger);
+  const dismiss = document.getElementById(close);
+  let previous;
+  opener?.setAttribute('aria-controls', id);
+  opener?.setAttribute('aria-expanded','false');
+  new MutationObserver(() => {
+    const open = !panel.classList.contains('hidden');
+    opener?.setAttribute('aria-expanded',String(open));
+    if (open) {
+      previous = opener || document.activeElement;
+      panel.scrollTop = 0;
+      panel.querySelectorAll('.modal-body,.product-detail-content').forEach(el => el.scrollTop = 0);
+      dismiss.focus({preventScroll:true});
+    } else if (panel.contains(document.activeElement) || document.activeElement === document.body) {
+      previous?.focus({preventScroll:true});
+    }
+  }).observe(panel,{attributes:true,attributeFilter:['aria-hidden']});
+  document.addEventListener('keydown', event => {
+    if (panel.classList.contains('hidden')) return;
+    if (event.key === 'Escape') dismiss.click();
+    if (event.key !== 'Tab') return;
+    const controls = [...panel.querySelectorAll('a[href],button,input,select,textarea')].filter(el => el.tabIndex >= 0 && !el.disabled && el.getClientRects().length);
+    const first = controls[0], last = controls.at(-1);
+    if (event.shiftKey ? document.activeElement === first : document.activeElement === last) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  });
+  if (id === 'agent-panel') document.addEventListener('click', e => {
+    if (!panel.classList.contains('hidden') && !panel.contains(e.target)) dismiss.click();
+  });
+}

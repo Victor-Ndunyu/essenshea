@@ -289,3 +289,134 @@ body main .product-detail-image { object-fit:cover; }
   body #shop-products { padding-top:18px; }
   body main .shop-lookbook { display:none; }
 }
+
+/* Steady navigation and compact floating controls */
+#shop-page-loader {display:none!important}
+body .page-shell header.topbar {transform:none!important;animation:none!important;transition:none!important;opacity:1!important;min-height:86px;isolation:isolate}
+body .page-shell header.topbar.topbar:is(.is-scrolled,:not(.is-scrolled)) {background:linear-gradient(#07170ee6,transparent)!important;backdrop-filter:none!important}
+body .page-shell header.topbar::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#0c221afc,#0c221aeb 70%,transparent);opacity:0;transition:opacity .36s ease}
+body .page-shell header.topbar.is-scrolled::before {opacity:1}
+body .page-shell header.topbar :is(.brand strong,.brand small,.nav-toggle,.topnav:not(.is-open) a) {color:#fffaf0!important}
+body #agent-widget button#agent-launcher.agent-launcher {
+  position:fixed!important;inset:auto 18px max(18px,env(safe-area-inset-bottom)) auto!important;
+  width:48px!important;min-width:48px!important;height:48px!important;min-height:48px!important;
+  display:grid!important;place-items:center;padding:0!important;border-radius:50%!important;
+  background:#153d2f;border:1px solid #e1c590;box-shadow:0 5px 18px #05160f33;animation:none;
+}
+#agent-launcher::after,#agent-launcher::before {display:none!important}
+#agent-launcher .agent-launcher-mark,#agent-launcher .agent-launcher-mark img {width:40px!important;height:40px!important;border-radius:50%;padding:0;object-fit:cover}
+body #cart-widget {inset:auto auto 18px 18px;width:48px;height:48px;background:#123729;color:#fff8ea;border:1px solid #e1c590}
+:is(.product-card,.category-product-card)>img {cursor:pointer}
+@media(max-width:760px){body .page-shell header.topbar {min-height:76px}}
+
+/* Product sheets */
+:is(#product-modal,#category-modal) {
+  position:fixed;inset:0;z-index:1600!important;background:#061b14b8;backdrop-filter:blur(9px);padding:0;place-items:center;
+  color-scheme:light;color:#12392d;--rule:#d8d5c7;--forest:#12392d;
+}
+:is(#product-modal,#category-modal):not(.hidden){display:grid}
+:is(#product-modal,#category-modal) .modal-card {
+  position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);
+  width:min(960px,94vw);max-width:none;height:min(640px,90dvh);max-height:none;
+  margin:0;padding:0;border:0;gap:0;background:#faf7ef;overflow:hidden;
+}
+:is(#product-modal,#category-modal) .modal-card::before,:is(#product-modal,#category-modal) .modal-card::after {display:none}
+:is(#product-modal,#category-modal) :is(.modal-header,.modal-footer,.product-detail-content) {
+  margin:0 0 0 43%;padding:22px clamp(20px,3vw,42px);background:transparent;border:0;box-shadow:none;min-width:0;color:#12392d
+}
+:is(#product-modal,#category-modal) .modal-header {display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-top:32px}
+:is(#product-modal,#category-modal) .modal-header h2 {color:var(--forest)!important;font:600 clamp(30px,3.2vw,44px)/1.02 'Cormorant Garamond',serif;letter-spacing:-.035em;margin:0}
+:is(#product-modal,#category-modal) .modal-body {position:static;display:block;min-height:0;padding:0;margin:0;overflow:hidden}
+:is(#product-modal,#category-modal) .modal-image {position:absolute;inset:0 auto 0 0;width:43%;height:100%;max-height:none;max-width:none;object-fit:cover;padding:0;margin:0;box-shadow:none}
+:is(#product-modal,#category-modal) .product-detail-content {display:block;height:100%;overflow:auto;overscroll-behavior:contain;padding-block:0 22px;scrollbar-width:thin}
+:is(#product-modal,#category-modal) .product-detail-facts {display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:16px 0;border-block:1px solid var(--rule);margin:0 0 18px}
+:is(#product-modal,#category-modal) .product-detail-facts div {background:none;border:0;padding:0;display:grid;gap:4px;align-content:start}
+:is(#product-modal,#category-modal) .product-detail-facts span {color:#775322;font:500 11px/1.4 Jost,sans-serif;text-transform:uppercase;letter-spacing:.14em}
+:is(#product-modal,#category-modal) .product-detail-facts strong {color:var(--forest);font:500 17px/1.3 Jost,sans-serif}
+:is(#product-modal,#category-modal) :is(p,li) {color:#32483e!important;font:400 16px/1.55 Jost,sans-serif;white-space:pre-line;margin:0 0 8px;opacity:1}
+#product-modal .product-detail-section {margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--rule);background:none}
+#product-modal .product-detail-section:empty {display:none}
+#product-modal h3 {color:var(--forest);font:600 25px/1.1 'Cormorant Garamond',serif;margin:0 0 10px}
+#product-modal .product-related-list {display:grid;grid-template-columns:1fr;gap:4px}
+#product-modal .product-related-item {display:flex;align-items:center;gap:14px;padding:6px 0;background:none;border:0;text-align:left}
+#product-modal .product-related-item img {height:60px;width:50px;object-fit:cover}
+#product-modal .product-related-item :is(strong,small) {color:var(--forest);display:block}
+:is(#product-modal,#category-modal) .modal-footer {border-top:1px solid var(--rule);padding-block:16px}
+#category-modal-action {display:none}
+:is(#product-modal,#category-modal,#cart-popup,#agent-panel) .btn--primary,#site-notice {
+  background:#12392d!important;color:#fff9eb!important;border:0;border-radius:0;min-height:48px;box-shadow:none
+}
+:is(#product-modal,#category-modal,#cart-popup) .btn--primary {width:100%}
+:is(#product-modal,#category-modal,#cart-popup,#agent-panel) .btn--primary:hover {background:#275540!important}
+:is(#product-modal,#category-modal,#cart-popup,#agent-panel) :is(.modal-close,.cart-popup-close,.agent-panel-close) {
+  position:static;display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0;background:none;color:inherit;border:1px solid currentColor;border-radius:50%;font:400 26px/1 Jost,sans-serif
+}
+@media(max-width:720px){
+  :is(#product-modal,#category-modal) .modal-card {width:100%;height:94dvh;align-self:end}
+  :is(#product-modal,#category-modal) :is(.modal-header,.modal-footer,.product-detail-content) {margin:0;padding:16px 20px}
+  :is(#product-modal,#category-modal) .modal-header h2 {font-size:29px}
+  :is(#product-modal,#category-modal) .modal-body {overflow:auto;overscroll-behavior:contain}
+  :is(#product-modal,#category-modal) .modal-image {position:static;display:block;width:100%;height:clamp(140px,31dvh,330px);object-position:50% 48%}
+  :is(#product-modal,#category-modal) .product-detail-content {height:auto;overflow:visible}
+  :is(#product-modal,#category-modal) .modal-footer {padding-bottom:max(16px,env(safe-area-inset-bottom))}
+}
+
+:is(#cart-popup,#agent-panel) {
+  position:fixed;inset:0 0 auto auto!important;z-index:1700!important;
+  background:#faf7ef!important;color:#15372b;box-shadow:-15px 0 50px #041b1533;
+  width:min(460px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;
+  padding:0;border:0;border-radius:0;overscroll-behavior:contain;color-scheme:light;
+}
+#cart-popup:not(.hidden){display:block;overflow:auto}
+#cart-popup .cart-popup-header,#agent-panel .agent-header {
+  position:sticky;top:0;z-index:2;background:#133a2d;color:#fff9eb;
+  display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-radius:0
+}
+:is(#cart-popup,#agent-panel) h2 {font:600 32px/1.05 'Cormorant Garamond',serif;color:#fff9eb;margin:0}
+#cart-popup :is(.cart-popup-footer,.cart-popup-body) {max-height:none;overflow:visible;padding:0 24px 20px;background:none;border:0}
+#cart-popup .cart-popup-body {padding-block:8px}
+#cart-popup .cart-item {display:block;padding:16px 0;border:0;border-bottom:1px solid #d5d3c7;background:none;border-radius:0}
+#cart-popup .cart-item__info {display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+#cart-popup .cart-item__info strong {font:600 23px/1.12 'Cormorant Garamond',serif;color:#123529}
+#cart-popup .cart-item__info span {grid-column:1/-1}
+#cart-popup :is(span,label,small,.form-status),#agent-panel :is(p,span,.eyebrow) {color:#344e43;opacity:1}
+#cart-popup .cart-item__actions {display:flex;align-items:center;gap:14px;margin-top:12px}
+#cart-popup .cart-quantity {width:38px;height:38px;border:1px solid #9ba79b;background:none;color:#15372b}
+#cart-popup .cart-popup-remove {margin-left:auto;background:none;color:#624622;text-decoration:underline;border:0;padding:6px}
+#cart-popup .cart-summary {display:grid;gap:6px;background:#ece9dc;padding:16px;margin-bottom:20px;border:0;border-radius:0}
+#cart-popup-total {color:#12392d;font:600 25px/1.1 'Cormorant Garamond',serif}
+#cart-popup-note {grid-column:1/-1}
+#cart-popup-form {display:grid;grid-template-columns:1fr;gap:9px;padding-bottom:24px}
+#cart-popup-form label {font:500 14px/1.4 Jost,sans-serif;letter-spacing:0;text-transform:none}
+#cart-popup-form :is(input:not([type=checkbox]),textarea,select),#agent-input {
+  width:100%;background-color:#fffef9;color:#12372b;border:1px solid #96a397;border-radius:0;min-height:45px;font-size:16px;margin-bottom:6px
+}
+#cart-popup-form :is(input,textarea)::placeholder,#agent-input::placeholder {color:#586961}
+#agent-panel:not(.hidden) {display:flex;flex-direction:column;height:calc(100dvh - var(--agent-viewport-bottom,0px))}
+#agent-panel .agent-body {display:flex;flex:1;min-height:0;flex-direction:column;background:none;padding:16px;gap:12px}
+#agent-panel .agent-chat-window {flex:1;min-height:0;overflow:auto;background:none;padding:0}
+#agent-panel .agent-chat-message {background:#eeeadd;border-radius:0;border:0}
+#agent-panel .agent-chat-message--user {background:#173e30}
+#agent-panel :is(.agent-chat-message--user,.agent-header) :is(p,span) {color:#fff7df}
+#agent-panel .agent-status-bar {background:#e6ebdf;padding:10px 20px}
+#agent-panel .agent-quick-actions {display:flex;flex-wrap:wrap;gap:6px}
+#agent-panel .agent-quick-actions button,#agent-panel .agent-message-actions a {background:transparent;color:#183c2e;border:1px solid #87998f;padding:8px 12px}
+#agent-panel .agent-send-form {display:flex;gap:8px;align-items:center;background:none}
+#agent-input {min-width:0;margin:0}
+body:has(:is(#cart-popup,#agent-panel,.modal-overlay):not(.hidden)){overflow:hidden!important}
+body:has(:is(#cart-popup,#agent-panel):not(.hidden))::after {content:"";position:fixed;inset:0;background:#061b1488;z-index:1400}
+body:has(.modal-overlay:not(.hidden)) :is(#cart-widget,#agent-launcher) {visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+  :is(#cart-popup,#agent-panel):not(.hidden),:is(#product-modal,#category-modal) .modal-card {animation:sheet-in .28s ease-out}
+  @keyframes sheet-in {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+
+:is(#product-modal,#category-modal,#agent-panel,#cart-popup).hidden {display:none!important}
+#agent-panel .agent-quick-actions {max-height:24dvh;overflow:auto}
+#agent-panel .agent-chat-message--assistant strong,#product-modal .product-detail-section strong {color:#15372b}
+#cart-popup .cart-item__info b {white-space:nowrap;color:#183c2e}
+#cart-popup .cart-popup-footer {position:static}
+#cart-popup-form [hidden] {display:none}
+#agent-panel .agent-send-form button {flex:none}
+@media(max-height:480px){#agent-panel .agent-quick-actions,#agent-panel .agent-status-bar{display:none}}
+@media(prefers-reduced-motion:reduce){body .page-shell header.topbar::before{transition:none}}
