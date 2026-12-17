@@ -162,3 +162,17 @@ body .shop-lookbook :is(figcaption,.shop-lookbook__hint) { display:none; }
   .campaign-links { flex-direction:column; align-items:flex-start; }
 }
 @media(prefers-reduced-motion:reduce){html { scroll-behavior:auto!important; }}
+/* Supersede the original centered fixed header offsets. */
+body .page-shell { padding-top:0!important; }
+body .page-shell .topbar { left:0; transform:none; min-height:72px; }
+body .page-shell .topbar.is-hidden:not(:focus-within) { transform:translateY(-110%); }
+body .page-shell .topbar:has(.topnav.is-open) { transform:none; }
+body .page-shell .topbar .topnav.is-open { max-height:calc(100svh - 96px); overflow-y:auto; }
+body .page-shell #shop-category-chips button.concern-chip { border-radius:0!important; box-shadow:none!important; }
+body #shop-products-grid { margin-top:0; }
+body #shop-category-chips { scrollbar-color:var(--ink-border) transparent; }
+@media(max-width:760px){
+  body .page-shell .topbar { padding-block:8px; }
+  body.campaign .page-shell .topbar { min-height:76px; }
+  body .campaign-cover .campaign-links { padding-right:12px; }
+}
