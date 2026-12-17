@@ -176,3 +176,12 @@ body #shop-category-chips { scrollbar-color:var(--ink-border) transparent; }
   body.campaign .page-shell .topbar { min-height:76px; }
   body .campaign-cover .campaign-links { padding-right:12px; }
 }
+body .page-shell header.topbar:not(.is-hidden) { transform:none!important; }
+body #shop-products-grid .product-card__actions button { white-space:normal; }
+body #shop-products-grid .product-card__actions button.product-open { line-height:1.15; }
+@media(max-width:760px){
+  body .shop-hero .display-lg { font-size:2.7rem; }
+  body .shop-hero { padding-top:12px; }
+  body .shop-hero .shop-hero__actions { margin:0; }
+  body #shop-products-grid .product-card__content h3 { font-size:1.22rem; }
+}
