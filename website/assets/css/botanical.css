@@ -218,7 +218,7 @@ body .page-shell main > .edge-story {
   position:relative; isolation:isolate; display:grid; grid-template-columns:1fr!important;
   align-items:center; gap:0; min-height:clamp(490px,73svh,790px);
   width:auto; max-width:none; margin:0 calc(-1 * var(--bleed));
-  padding:clamp(112px,15svh,162px) var(--bleed) clamp(48px,7vw,94px);
+  padding:clamp(112px,15svh,162px) var(--bleed) clamp(48px,7vw,94px)!important;
   background:#0d2018; color:#fff9ed; overflow:hidden; box-shadow:none; border:0;
   text-align:left;
 }
@@ -240,7 +240,7 @@ body .page-shell .edge-story .hero__actions { display:flex; flex-wrap:wrap; gap:
 body main .edge-story .btn { color:#fff9ed!important; border-color:#fff9ed99; background:transparent!important; }
 body main .edge-story :is(.btn--primary,.btn:hover,.btn:focus-visible) { background:#fff9ed!important; color:#14291e!important; }
 body main .edge-story :is(.shop-hero__actions a,#category-products-count) { color:var(--honey); }
-body .page-shell .edge-story > :is(.story-photo,.about-hero__visual,.fragrance-hero__mark,.account-visual,#category-image) {
+body .page-shell .edge-story > :is(.story-photo,.about-hero__visual,.fragrance-hero__mark,.account-visual,img[id="category-image"]) {
   position:absolute; inset:0 0 0 auto; z-index:-2; width:100%; height:100%; max-width:none; max-height:none;
   min-height:0; object-fit:cover; object-position:65% 48%; aspect-ratio:auto; border:0; padding:0; margin:0;
   transform:none; background:none; box-shadow:none; overflow:hidden; filter:none;
@@ -254,8 +254,8 @@ body main .edge-story :is(.account-benefits,.account-slide figcaption,.fragrance
 body .page-shell main :is(.about-hero,.category-hero,.account-hero,.eco-hero).edge-story > :last-child {
   width:55%; mask-image:linear-gradient(90deg,transparent,#000 40%);
 }
-body .page-shell main > :is(.account-hero,.reviews-hero,.category-hero).edge-story { min-height:380px; padding-block:120px 56px; }
-body .page-shell main > .shop-hero.edge-story { min-height:0; padding-block:105px 28px; }
+body .page-shell main > :is(.account-hero,.reviews-hero,.category-hero).edge-story { min-height:380px; padding-block:120px 56px!important; }
+body .page-shell main > .shop-hero.edge-story { min-height:0; padding-block:105px 28px!important; }
 body .page-shell main .shop-hero.edge-story h1 { font-size:clamp(3rem,5.4vw,6rem); margin:0 0 10px; }
 body .page-shell main > .shop-hero.edge-story .story-photo { object-position:75% 54%; }
 body .page-shell main .shop-hero.edge-story p { font-size:1rem; }
@@ -264,7 +264,7 @@ body #how-it-works > .eco-cycle { margin-bottom:clamp(36px,6vw,82px); }
 body .catalog-hero__stats { margin-top:34px; }
 body main .shop-lookbook { width:min(100%,550px); margin:28px auto; height:300px; min-height:0; }
 body main .shop-lookbook__card { clip-path:none!important; }
-body main :is(section,article,figure,aside,img,picture,iframe,form,blockquote,details,fieldset,div,a:has(img)),
+body .page-shell main :is(section,article,figure,aside,img,picture,iframe,form,blockquote,details,fieldset,div,a:has(img)),
 body main :is(section,article,figure,aside,div)::before, body main :is(section,article,figure,aside,div)::after,
 body :is(.modal-card,.modal-content,.modal-image,.modal-card img,.modal-body img,.product-related-item) { border-radius:0!important; }
 body main :is(.review-card,.form-wrap,.account-panel,.account-auth__card,.catalog-stat,.category-product-card,.eco-cycle > div,.eco-milestones > div) { box-shadow:none; }
@@ -272,17 +272,17 @@ body main :is(.review-card,.catalog-stat,.eco-cycle > div,.eco-milestones > div)
 body main .product-detail-layout { align-items:start; }
 body main .product-detail-image { object-fit:cover; }
 @media (max-width:760px) {
-  body .page-shell main > .edge-story { align-items:end; padding:265px var(--edge) 36px; min-height:0; }
+  body .page-shell main > .edge-story { align-items:end; padding:265px var(--edge) 36px!important; min-height:0; }
   body .page-shell main > .edge-story > :first-child { max-width:100%; }
   body .page-shell main .edge-story h1 { font-size:clamp(2.8rem,11.8vw,4.6rem); margin:10px 0 15px; }
   body .page-shell main .edge-story::after { background:linear-gradient(0deg,#0d2018 0%,#0d2018 calc(100% - 300px),transparent calc(100% - 135px)); }
-  body .page-shell main > .edge-story > :last-child { width:100%!important; height:305px; mask-image:none!important; object-position:75% 43%; }
+  body .page-shell main > section.edge-story > :last-child { width:100%!important; height:305px!important; mask-image:none!important; object-position:75% 43%; }
   body .page-shell main .edge-story .fragrance-hero__mark img { object-position:80% center; }
   body .page-shell main .edge-story .hero__actions { margin-top:16px; }
-  body .page-shell main > :is(.reviews-hero,.category-hero).edge-story { padding-block:245px 32px; }
-  body .page-shell main > :is(.shop-hero,.account-hero).edge-story { min-height:0; padding-block:88px 20px; }
+  body .page-shell main > :is(.reviews-hero,.category-hero).edge-story { padding-block:245px 32px!important; }
+  body .page-shell main > :is(.shop-hero,.account-hero).edge-story { min-height:0; padding-block:88px 20px!important; }
   body .page-shell main > :is(.shop-hero,.account-hero).edge-story::after { background:linear-gradient(90deg,#0d2018 5%,#0d2018eb 38%,#0d201872); }
-  body .page-shell main > :is(.shop-hero,.account-hero).edge-story > :last-child { height:100%; object-position:68% center; }
+  body .page-shell main > section:is(.shop-hero,.account-hero).edge-story > :last-child { height:100%!important; object-position:68% center; }
   body .page-shell main .shop-hero.edge-story h1 { font-size:2.65rem; }
   body .page-shell main .shop-hero.edge-story p { max-width:28ch; font-size:.93rem; }
   body .page-shell main .shop-hero.edge-story .shop-hero__actions { margin-top:4px; }
