@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="assets/css/style-new.css" />
   <link rel="stylesheet" href="assets/css/luxury-refinement.css?v=28" />
   <style>#shop-products,#shop-products-grid,#shop-products-grid .product-card{opacity:1!important;visibility:visible!important}#shop-products{transform:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/botanical.css?v=1" />
 </head>
 <body>
   <div id="shop-page-loader" class="shop-page-loader" role="status" aria-live="polite" aria-label="Preparing the Essenshea shop">
@@ -47,13 +48,9 @@
       <!-- -- Hero -- -->
       <section class="shop-hero">
         <div class="shop-hero__copy">
-          <span class="label">The beauty wardrobe</span>
-          <h1 class="display-lg">Dress your skin. Style your scent.</h1>
-          <p class="body-lg">Discover body care, nourishing oils, haircare and fragrance as the finishing layers of your personal style, whether ready-made or commissioned around your taste.</p>
-          <div class="shop-hero__actions">
-            <a class="btn btn--primary" href="#shop-products">Browse products</a>
-            <a class="btn btn--ghost" href="/#contact">Wholesale inquiry</a>
-          </div>
+          <h1 class="display-lg">The shop.</h1>
+          <p>Choose your products. We confirm availability and pricing before payment.</p>
+          <div class="shop-hero__actions"><a href="#custom-care">Custom blends &#8600;</a><a href="/#contact">Wholesale &#8599;</a></div>
         </div>
         <figure class="shop-lookbook" aria-label="A layered selection of Essenshea gift, body, oil and haircare products" tabindex="0">
           <div class="shop-lookbook__card shop-lookbook__card--4" aria-hidden="true">
@@ -75,22 +72,13 @@
 
       <!-- -- Product Grid -- -->
       <section class="shop-section" id="shop-products" data-no-reveal>
-        <span class="label">Shop the edit</span>
-        <h2 class="display-md">Choose the pieces that complete your beauty language.</h2>
-        <p class="body" style="margin-bottom:20px;max-width:640px">Open a product to view details, then add it to your request list. Some items are available now; others are made to order.</p>
-        <button id="shop-search-toggle" class="shop-search-toggle" type="button" aria-expanded="false" aria-controls="shop-discovery-panel">
-          <span aria-hidden="true">?</span>
-          <span>Find by name, ingredient or goal</span>
-        </button>
+        <h2 class="visually-quiet">Browse products</h2>
+        <div class="search-row">
+          <label class="shop-search"><input id="shop-search" type="search" class="form-input" aria-label="Search products and ingredients" placeholder="Search products or ingredients" /></label>
+          <button id="shop-search-toggle" type="button" aria-expanded="false" aria-controls="shop-discovery-panel">Filters <span aria-hidden="true">+</span></button>
+        </div>
+        <div id="shop-category-chips" class="concern-chips" aria-label="Shop by category"></div>
         <div id="shop-discovery-panel" class="shop-discovery is-collapsed" aria-label="Product discovery">
-          <label class="shop-search">
-            <span class="form-label">Search by product, ingredient or goal</span>
-            <input id="shop-search" class="form-input" type="search" placeholder="Try hair growth, shea, peppermint, men, glow..." />
-          </label>
-          <div class="shop-filter-group">
-            <span class="form-label">Shop by category</span>
-            <div id="shop-category-chips" class="concern-chips" aria-label="Shop by category"></div>
-          </div>
           <div class="shop-filter-group">
             <span class="form-label">Shop by need</span>
             <div id="shop-concern-chips" class="concern-chips" aria-label="Shop by need"></div>
@@ -100,8 +88,8 @@
             <label class="shop-select"><span class="form-label">Price</span><select id="shop-price" class="form-select"><option value="all">Any price</option><option value="under-500">Under KSh 500</option><option value="500-1000">KSh 500–1,000</option><option value="1000-2000">KSh 1,000–2,000</option><option value="over-2000">Over KSh 2,000</option><option value="request">Price on request</option></select></label>
             <label class="shop-select"><span class="form-label">Sort</span><select id="shop-sort" class="form-select"><option value="recommended">Recommended</option><option value="name-asc">Name: A–Z</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></label>
           </div>
-          <div class="shop-filter-summary"><p id="shop-results-count" class="body-sm" aria-live="polite"></p><button id="shop-clear-filters" class="shop-clear-filters" type="button">Clear all</button></div>
-        </div>
+          </div>
+        <div class="shop-filter-summary"><p id="shop-results-count" class="body-sm" aria-live="polite"></p><button id="shop-clear-filters" class="shop-clear-filters" type="button">Clear all</button></div>
         <div id="shop-products-grid" class="shop-product-grid" aria-live="polite" aria-busy="true">
           <div class="shop-loading-card" aria-hidden="true"></div>
           <div class="shop-loading-card" aria-hidden="true"></div>
@@ -113,7 +101,7 @@
       <!-- -- Request Guide -- -->
       <section class="shop-section section--divider" style="text-align:center">
         <span class="label">How it works</span>
-        <h2 class="display-md">Request-based ordering, simplified.</h2>
+        <h2 class="display-md">How to order.</h2>
         <p class="body" style="max-width:560px;margin:8px auto 0">Browse products, build a list, submit - we confirm pricing and availability within 24 hours.</p>
         <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:center;margin-top:32px">
           <div class="shop-guide" style="flex:1;min-width:220px;max-width:300px;text-align:left">
@@ -135,7 +123,7 @@
       <section class="shop-section section--divider" id="custom-care">
         <div class="custom-form-wrap">
           <span class="label">Private commission</span>
-          <h2 class="display-md">Create the product no shelf has given you.</h2>
+          <h2 class="display-md">Create your own blend.</h2>
           <p class="body-lg">Tell us the ingredients, fragrance, texture and purpose you want. Custom products are planned and made after your request, then priced and scheduled before pickup or delivery.</p>
         </div>
         <form id="custom-request-form" class="form-wrap" style="margin-top:24px;max-width:640px">
@@ -178,7 +166,7 @@
       <!-- -- Discover More -- -->
       <section class="shop-section section--divider">
         <span class="label">Discover more</span>
-        <h2 class="display-md">Browse our full categories for wholesale, gift sets and signature collections.</h2>
+        <h2 class="display-md">More collections.</h2>
         <div id="shop-collections" class="discover-grid"></div>
       </section>
     </main>
@@ -234,6 +222,6 @@
   <script src="assets/js/design-system.js?v=11"></script>
   <script src="assets/js/agent-config.js"></script>
   <script src="assets/js/agent.js?v=8"></script>
-  <script src="assets/js/shop.js?v=8"></script>
+  <script src="assets/js/shop.js?v=9"></script>
 </body>
 </html>

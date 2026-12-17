@@ -13,9 +13,10 @@
   <link rel="icon" href="assets/images/star-mark.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/css/style-new.css" />
   <link rel="stylesheet" href="assets/css/luxury-refinement.css?v=28" />
-  <link rel="stylesheet" href="assets/css/shea-feature.css?v=3" />
+
+  <link rel="stylesheet" href="/assets/css/botanical.css?v=1" />
 </head>
-<body>
+<body class="campaign">
   <div class="page-shell">
     <header class="topbar">
       <a class="brand" href="/" aria-label="Essenshea home">
@@ -38,90 +39,25 @@
 
     <main>
       <!-- -- Hero -- -->
-      <section class="hero">
-        <div class="hero__content">
-          <span class="label">Essenshea &middot; Nairobi</span>
-          <h1 class="display-xl">Beauty, worn <em>your way.</em></h1>
-          <p class="hero__copy">Explore whipped body butters, hair care and fragrances, or choose the texture, ingredients and scent of your own blend.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="/shop">Shop all products</a>
-            <a class="blend-link" href="/shop?focus=custom#custom-care">Create a custom blend</a>
+      <section class="campaign-cover" aria-labelledby="campaign-title" data-no-reveal>
+        <img class="campaign-image" src="/assets/images/shea-light.jpg" width="1672" height="941" fetchpriority="high" alt="A woman smoothing whipped shea butter onto her cheek" />
+        <div class="campaign-copy">
+          <p class="origin">Essenshea &nbsp; / &nbsp; Nairobi, Kenya</p>
+          <h1 id="campaign-title">Beauty, worn <em>your way.</em></h1>
+          <p>Whipped shea butters, botanical oils and fragrances for your skin and hair.</p>
+          <div class="campaign-links">
+            <a href="/shop"><span>Shop all products</span> <span aria-hidden="true">&#8599;</span></a>
+            <a href="/shop?focus=custom#custom-care">Create a custom blend</a>
           </div>
         </div>
-        <a class="shea-feature" href="/shop?product=raw-whipped-shea-butter-250ml">
-          <span class="shea-photo">
-            <img fetchpriority="high" src="../Essenshea_Catalogue/Body_Butters_and_Balms/images/raw_whipped_shea_butter_250ml.jpg" alt="" />
-          </span>
-          <span class="shea-caption">
-            <strong>Raw Whipped Shea Butter</strong>
-            <span>250 ml</span>
-            <span aria-hidden="true">&rarr;</span>
-          </span>
-        </a>
+        <a class="campaign-next" href="#collections">Explore collections &nbsp; &#8595;</a>
       </section>
 
       <!-- -- Why Essenshea (asymmetric) -- -->
-      <section class="section" id="craft">
-        <div class="asymmetric craft-rail" aria-label="Why Essenshea and catalogue menu">
-          <article class="craft-story">
-            <div class="asymmetric__visual">
-              <img src="../Essenshea_Catalogue/Body_Oils_and_Tonics/images/chocolate_fudge_body_oil_150ml.jpg" alt="Essenshea Chocolate Fudge Body Oil, 150 ml" />
-            </div>
-            <div class="asymmetric__copy">
-              <span class="label">Why Essenshea</span>
-              <h2 class="display-lg">It starts with shea.</h2>
-              <p class="body-lg">Every blend begins with shea&thinsp;-&thinsp;hand harvested, cold pressed and crafted into body butters, body oils, and fragrance-led essentials that honour personal care. Not mass-produced. Made with intention.</p>
-              <p class="body">Bring a fragrance idea, a texture preference, ingredients you love, or a need you have not found in stores. Essenshea can turn that into care made for you, while still offering ready-made products for everyday routines.</p>
-              <div class="star-mark" aria-hidden="true" style="margin-top:8px">
-                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.3 4.7 5.2.8-3.8 3.7.9 5.2L10 12.8l-4.6 2.4.9-5.2L2.5 6.5l5.2-.8L10 1z"/></svg>
-              </div>
-            </div>
-          </article>
-
-          <aside class="craft-catalogue" aria-labelledby="craft-catalogue-title">
-            <div class="craft-catalogue__intro">
-              <span class="craft-catalogue__eyebrow">The Essenshea collection</span>
-              <h3 id="craft-catalogue-title">Choose your kind of care.</h3>
-              <p>Open a catalogue and explore every formula in that collection.</p>
-            </div>
-            <nav class="craft-catalogue__nav" aria-label="Product catalogues">
-              <a href="/category/body-butters-and-balms"><span>01</span><strong>Body Butters &amp; Balms</strong><i aria-hidden="true">&rarr;</i></a>
-              <a href="/category/body-oils-and-tonics"><span>02</span><strong>Body Oils &amp; Tonics</strong><i aria-hidden="true">&rarr;</i></a>
-              <a href="/category/haircare"><span>03</span><strong>Haircare</strong><i aria-hidden="true">&rarr;</i></a>
-              <a href="/fragrances"><span>04</span><strong>Fragrances</strong><i aria-hidden="true">&rarr;</i></a>
-              <a href="/category/gift-sets"><span>05</span><strong>Gift Sets</strong><i aria-hidden="true">&rarr;</i></a>
-              <a href="/category/carrier-oils"><span>06</span><strong>Carrier Oils</strong><i aria-hidden="true">&rarr;</i></a>
-              <a href="/category/essential-oils"><span>07</span><strong>Essential Oils</strong><i aria-hidden="true">&rarr;</i></a>
-              <a href="/category/gels-and-hydrosols"><span>08</span><strong>Gels &amp; Hydrosols</strong><i aria-hidden="true">&rarr;</i></a>
-              <a href="/category/raw-butters"><span>09</span><strong>Raw Butters</strong><i aria-hidden="true">&rarr;</i></a>
-            </nav>
-            <a class="craft-catalogue__all" href="/shop">View the complete shop <span aria-hidden="true">&rarr;</span></a>
-          </aside>
-        </div>
-        <div class="craft-rail-cue" aria-hidden="true"><span>Swipe to explore catalogues</span><i></i><b>&rarr;</b></div>
-      </section>
-
-      <!-- -- Featured Care (daily edit linked to the shared shop detail modal) -- -->
-      <section class="section section--divider" id="featured-care">
-        <div class="featured-care-head">
-          <div>
-            <span class="label">The daily beauty edit</span>
-            <h2 class="display-lg">Three picks for today.</h2>
-          </div>
-          <div class="featured-care-note">
-            <span>Today&rsquo;s edit</span>
-            <p>A calm botanical, a hair-care pick and a sensorial body oil&thinsp;-&thinsp;refreshed every day from the Essenshea catalogue.</p>
-            <small id="featured-care-date">Refreshed daily</small>
-          </div>
-        </div>
-        <div class="product-trio" id="featured-care-grid" aria-live="polite" aria-busy="true"></div>
-      </section>
-
-      <!-- -- Collections (category tiles) -- -->
       <section class="section section--divider" id="collections">
         <div class="home-section-heading">
-          <span class="label">Style your care</span>
-          <h2 class="display-lg">Shop by collection</h2>
+          <span class="label">The collection</span>
+          <h2 class="display-lg">Find your care.</h2>
         </div>
         <div class="collection-grid">
           <a href="/category/body-butters-and-balms" class="collection-tile">
@@ -180,6 +116,64 @@
           </a>
         </div>
       </section>
+      <section class="section" id="craft">
+        <div class="asymmetric craft-rail" aria-label="Why Essenshea and catalogue menu">
+          <article class="craft-story">
+            <div class="asymmetric__visual">
+              <img src="../Essenshea_Catalogue/Body_Butters_and_Balms/images/raw_whipped_shea_butter_250ml.jpg" alt="Raw Whipped Shea Butter, 250 ml" />
+            </div>
+            <div class="asymmetric__copy">
+              <span class="label">Why Essenshea</span>
+              <h2 class="display-lg">It starts with shea.</h2>
+              <p class="body-lg">Our raw whipped butter pairs shea with olive and coconut oils. Prefer a scent of your own? Choose the ingredients, fragrance and texture for a custom blend.</p>
+              <a class="text-link" href="/shop?product=raw-whipped-shea-butter-250ml">Shop Raw Whipped Shea Butter &nbsp; &#8599;</a>
+              <div class="star-mark" aria-hidden="true" style="margin-top:8px">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.3 4.7 5.2.8-3.8 3.7.9 5.2L10 12.8l-4.6 2.4.9-5.2L2.5 6.5l5.2-.8L10 1z"/></svg>
+              </div>
+            </div>
+          </article>
+
+          <aside class="craft-catalogue" aria-labelledby="craft-catalogue-title">
+            <div class="craft-catalogue__intro">
+              <span class="craft-catalogue__eyebrow">The Essenshea collection</span>
+              <h3 id="craft-catalogue-title">Choose your kind of care.</h3>
+              <p>Open a catalogue and explore every formula in that collection.</p>
+            </div>
+            <nav class="craft-catalogue__nav" aria-label="Product catalogues">
+              <a href="/category/body-butters-and-balms"><span>01</span><strong>Body Butters &amp; Balms</strong><i aria-hidden="true">&rarr;</i></a>
+              <a href="/category/body-oils-and-tonics"><span>02</span><strong>Body Oils &amp; Tonics</strong><i aria-hidden="true">&rarr;</i></a>
+              <a href="/category/haircare"><span>03</span><strong>Haircare</strong><i aria-hidden="true">&rarr;</i></a>
+              <a href="/fragrances"><span>04</span><strong>Fragrances</strong><i aria-hidden="true">&rarr;</i></a>
+              <a href="/category/gift-sets"><span>05</span><strong>Gift Sets</strong><i aria-hidden="true">&rarr;</i></a>
+              <a href="/category/carrier-oils"><span>06</span><strong>Carrier Oils</strong><i aria-hidden="true">&rarr;</i></a>
+              <a href="/category/essential-oils"><span>07</span><strong>Essential Oils</strong><i aria-hidden="true">&rarr;</i></a>
+              <a href="/category/gels-and-hydrosols"><span>08</span><strong>Gels &amp; Hydrosols</strong><i aria-hidden="true">&rarr;</i></a>
+              <a href="/category/raw-butters"><span>09</span><strong>Raw Butters</strong><i aria-hidden="true">&rarr;</i></a>
+            </nav>
+            <a class="craft-catalogue__all" href="/shop">View the complete shop <span aria-hidden="true">&rarr;</span></a>
+          </aside>
+        </div>
+        <div class="craft-rail-cue" aria-hidden="true"><span>Swipe to explore catalogues</span><i></i><b>&rarr;</b></div>
+      </section>
+
+      <!-- -- Featured Care (daily edit linked to the shared shop detail modal) -- -->
+      <section class="section section--divider" id="featured-care">
+        <div class="featured-care-head">
+          <div>
+            <span class="label">Selected in Nairobi</span>
+            <h2 class="display-lg">Today&rsquo;s edit.</h2>
+          </div>
+          <div class="featured-care-note">
+            <span>Today&rsquo;s edit</span>
+            <p>A calm botanical, a hair-care pick and a sensorial body oil&thinsp;-&thinsp;refreshed every day from the Essenshea catalogue.</p>
+            <small id="featured-care-date">Refreshed daily</small>
+          </div>
+        </div>
+        <div class="product-trio" tabindex="0" aria-label="Daily picks" id="featured-care-grid" aria-live="polite" aria-busy="true"></div>
+      </section>
+
+      <!-- -- Collections (category tiles) -- -->
+
 
       <!-- -- Reviews -- -->
       <section class="section section--divider" id="home-reviews">
@@ -189,7 +183,7 @@
         </div>
         <div class="reviews-viewport">
           <div class="reviews-parallax-inner" id="home-reviews-inner">
-            <div class="reviews-grid" id="home-reviews-grid"></div>
+            <div class="reviews-grid" tabindex="0" aria-label="Customer reviews" id="home-reviews-grid"></div>
           </div>
           <div class="reviews-fade-top"></div>
           <div class="reviews-fade-bottom"></div>

@@ -112,7 +112,7 @@ test('shop hero presents a layered product lookbook with restrained pointer moti
   ]);
   assert.equal((html.match(/class="shop-lookbook__card/g) || []).length, 4);
   assert.match(html, /Gift_Sets\/images\/gift_set_1\.jpg/);
-  assert.match(html, /shop\.js\?v=8/);
+  assert.match(html, /shop\.js\?v=9/);
   assert.match(css, /grid-template-columns:\s*minmax\(0, \.9fr\) minmax\(520px, 1\.1fr\)/);
   assert.match(script, /enhanceShopLookbook/);
   assert.match(script, /requestAnimationFrame/);
