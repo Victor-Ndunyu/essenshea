@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="assets/css/style-new.css" />
   <link rel="stylesheet" href="assets/css/luxury-refinement.css?v=28" />
   <style>#shop-products,#shop-products-grid,#shop-products-grid .product-card{opacity:1!important;visibility:visible!important}#shop-products{transform:none!important}</style>
-  <link rel="stylesheet" href="/assets/css/botanical.css?v=3" />
+  <link rel="stylesheet" href="/assets/css/botanical.css?v=4" />
 </head>
 <body>
   <div id="shop-page-loader" class="shop-page-loader" role="status" aria-live="polite" aria-label="Preparing the Essenshea shop">
@@ -46,28 +46,13 @@
 
     <main>
       <!-- -- Hero -- -->
-      <section class="shop-hero">
+      <section class="shop-hero edge-story" data-no-reveal>
         <div class="shop-hero__copy">
-          <h1 class="display-lg">The shop.</h1>
+          <h1 class="display-lg">The <em>shop.</em></h1>
           <p>Choose your products. We confirm availability and pricing before payment.</p>
           <div class="shop-hero__actions"><a href="#custom-care">Custom blends &#8600;</a><a href="/#contact">Wholesale &#8599;</a></div>
         </div>
-        <figure class="shop-lookbook" aria-label="A layered selection of Essenshea gift, body, oil and haircare products" tabindex="0">
-          <div class="shop-lookbook__card shop-lookbook__card--4" aria-hidden="true">
-            <img src="/Essenshea_Catalogue/Haircare/images/hair_growth_serum_100ml.jpg" alt="" loading="eager" />
-          </div>
-          <div class="shop-lookbook__card shop-lookbook__card--3" aria-hidden="true">
-            <img src="/Essenshea_Catalogue/Body_Oils_and_Tonics/images/strawberry_shortcake_body_oil_150ml.jpg" alt="" loading="eager" />
-          </div>
-          <div class="shop-lookbook__card shop-lookbook__card--2" aria-hidden="true">
-            <img src="/Essenshea_Catalogue/Body_Butters_and_Balms/images/peppermint_whipped_shea_butter_250ml.jpg" alt="" loading="eager" />
-          </div>
-          <div class="shop-lookbook__card shop-lookbook__card--1">
-            <img src="/Essenshea_Catalogue/Gift_Sets/images/gift_set_1.jpg" alt="Essenshea Sugar and Lime body oil presented as part of a luxury gift set" loading="eager" />
-            <figcaption><span>Front look</span><strong>Gift-ready beauty</strong></figcaption>
-          </div>
-          <span class="shop-lookbook__hint" aria-hidden="true">Move to reveal the edit</span>
-        </figure>
+        <img class="story-photo" src="/assets/images/citrus-light.jpg" alt="" />
       </section>
 
       <!-- -- Product Grid -- -->
@@ -167,6 +152,22 @@
       <section class="shop-section section--divider">
         <span class="label">Discover more</span>
         <h2 class="display-md">More collections.</h2>
+        <figure class="shop-lookbook" aria-label="A layered selection of Essenshea gift, body, oil and haircare products" tabindex="0">
+          <div class="shop-lookbook__card shop-lookbook__card--4" aria-hidden="true">
+            <img src="/Essenshea_Catalogue/Haircare/images/hair_growth_serum_100ml.jpg" alt="" loading="eager" />
+          </div>
+          <div class="shop-lookbook__card shop-lookbook__card--3" aria-hidden="true">
+            <img src="/Essenshea_Catalogue/Body_Oils_and_Tonics/images/strawberry_shortcake_body_oil_150ml.jpg" alt="" loading="eager" />
+          </div>
+          <div class="shop-lookbook__card shop-lookbook__card--2" aria-hidden="true">
+            <img src="/Essenshea_Catalogue/Body_Butters_and_Balms/images/peppermint_whipped_shea_butter_250ml.jpg" alt="" loading="eager" />
+          </div>
+          <div class="shop-lookbook__card shop-lookbook__card--1">
+            <img src="/Essenshea_Catalogue/Gift_Sets/images/gift_set_1.jpg" alt="Essenshea Sugar and Lime body oil presented as part of a luxury gift set" loading="eager" />
+            <figcaption><span>Front look</span><strong>Gift-ready beauty</strong></figcaption>
+          </div>
+          <span class="shop-lookbook__hint" aria-hidden="true">Move to reveal the edit</span>
+        </figure>
         <div id="shop-collections" class="discover-grid"></div>
       </section>
     </main>
