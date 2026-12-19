@@ -329,13 +329,24 @@ function renderShopRoutines() {
     shopRoutinesRoot.innerHTML = '';
     return;
   }
-  shopRoutinesRoot.innerHTML = '<div class="shop-routines__header"><span class="label">Guided pairings</span><h2>Better together.</h2><p>Explore each product or add both to your request.</p></div>'
+  const money = new Intl.NumberFormat('en-KE', { maximumFractionDigits: 2 });
+  shopRoutinesRoot.innerHTML = '<div class="shop-routines__header"><span class="label">Guided pairings</span><h2>Better <em>together.</em></h2><p>Choose a product to see its details, or add the pair to your request.</p></div>'
     + '<div class="shop-routines__grid">'
-    + routines.map(function(routine) {
+    + routines.map(function(routine, index) {
+      const total = routine.products.every(p => Number.isFinite(p.priceValue))
+        ? 'KSh ' + money.format(routine.products.reduce((sum, p) => sum + p.priceValue, 0))
+        : 'On request';
       return '<article class="routine-card">'
-        + '<h3>' + routine.title + '</h3><p>' + routine.copy + '</p>'
-        + '<ul>' + routine.products.map(function(product) { return '<li><button type="button" class="product-open" data-id="' + escapeHtml(product.id) + '">' + escapeHtml(product.title) + '</button></li>'; }).join('') + '</ul>'
-        + '<button class="btn btn--sm btn--secondary routine-add" type="button" data-products="' + routine.products.map(function(product) { return product.id; }).join(',') + '">Add pairing to request</button>'
+        + '<h3><span aria-hidden="true">' + String(index + 1).padStart(2, '0') + '</span>' + escapeHtml(routine.title) + '</h3>'
+        + '<p>' + escapeHtml(routine.copy) + '</p>'
+        + '<div class="pair-products">' + routine.products.map(function(product) {
+          return '<button type="button" class="product-open" data-id="' + escapeHtml(product.id) + '">'
+            + '<span class="pair-photo"><img loading="lazy" decoding="async" alt="" src="' + escapeHtml(product.image) + '"></span>'
+            + '<span class="pair-name">' + escapeHtml(product.title) + '</span>'
+            + '<span class="pair-price">' + (Number.isFinite(product.priceValue) ? 'KSh ' + money.format(product.priceValue) : escapeHtml(product.priceText)) + '</span></button>';
+        }).join('<span class="pair-plus" aria-hidden="true">+</span>') + '</div>'
+        + '<div class="pair-foot"><span>Pair estimate<strong>' + total + '</strong></span>'
+        + '<button class="routine-add" type="button" data-products="' + routine.products.map(p => escapeHtml(p.id)).join(',') + '" aria-label="Add both to request, ' + escapeHtml(routine.title) + '">Add both <span aria-hidden="true">+</span></button></div>'
         + '</article>';
     }).join('')
     + '</div>';
