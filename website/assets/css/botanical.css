@@ -587,10 +587,11 @@ body #cart-popup {width:min(510px,100vw);--gutter:clamp(18px,5.5vw,32px);scrollb
 }
 
 /* Checkout: a compact summary followed by evenly spaced field groups. */
+#cart-popup .cart-popup-footer {display:block}
 #cart-popup.is-details .cart-popup-footer {padding-block:0 max(28px,env(safe-area-inset-bottom))}
 #cart-popup.is-details .cart-summary {margin:0;padding:18px 0 0;border:0;row-gap:6px}
 #cart-popup.is-details #cart-back {display:block;min-height:44px;width:100%;text-align:left;margin:0 0 20px;padding:8px 0 12px;border-bottom:1px solid var(--sheet-line)}
-#cart-popup.is-details #cart-popup-form {display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:0;padding:0;text-align:left}
+#cart-popup.is-details #cart-popup-form {display:grid;max-height:none;overflow:visible;grid-template-columns:minmax(0,1fr);gap:7px;margin:0;padding:0;text-align:left}
 #cart-popup.is-details #cart-popup-form label:not(.consent-check) {margin:0;padding:0}
 #cart-popup.is-details #cart-popup-form :is(input:not([type=checkbox]),select,textarea) {
   margin:0 0 12px;min-width:0;min-height:48px;padding:11px 14px;line-height:1.45;scroll-margin-block:96px 24px
