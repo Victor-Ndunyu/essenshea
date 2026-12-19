@@ -1,3 +1,5 @@
+import { ownerScentAnswer } from './owner-scents';
+import scentLibrary from '../website/data/fragrances.json';
 import { handleEscalationConversation, escalationFollowupNudge } from './escalation-workflow';
 import { isCompetitorRequest, competitorReport, canNudgeCompetitors, competitorNudge } from './competitor-intelligence';
 import { marketResearch, customerLearningContext } from './owner-research';
@@ -52,6 +54,7 @@ function helpText(): string {
     '/dashboard - stock, catalogue, orders and Eco-Rewards snapshot',
     '/summary - count public products, stock-set items, by-order items and hidden items',
     '/lowstock - show products at or below the configured threshold',
+    '/scents [name] - list or search the fragrance library',
     '/cataloghealth - show missing stock, descriptions, images and prices',
     '/orders - recent orders with separate order and payment statuses',
     '/orderhelp - confirmation and fulfilment steps',
@@ -761,6 +764,8 @@ async function runOwnerTelegramCommand(params: {
     if (/^(?:hi|hello|hey|good morning|good afternoon|good evening)[!. ]*$/i.test(text)) {
       return { handled: true, response: 'Hello! Your private Essenshea owner desk is ready. You can ask for /dashboard, browse /products, or tell me the product and change you need. I will show an approval preview before changing the site.' };
     }
+    const scentReply = ownerScentAnswer(text, scentLibrary.collections);
+    if (scentReply) return { handled: true, response: scentReply };
     if (lower === '/start' || lower === '/help' || lower === 'help') return { handled: true, response: helpText() };
     if(!params.approvedCommand && /^(?:(?:okay|ok|please)[, ]+)*(?:remember |remind me )/i.test(text) && !text.startsWith('/')) {
       const history=await loadRecentOwnerConversation(chatId);

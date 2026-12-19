@@ -43,6 +43,7 @@ function buildOwnerAlert(
     '',
     'Items:',
     ...lines,
+    order.type === 'custom_request' ? `Review availability and pricing before confirming.\n/orderdetails ${reference}` : '',
   ]
     .filter(Boolean)
     .join('\n');

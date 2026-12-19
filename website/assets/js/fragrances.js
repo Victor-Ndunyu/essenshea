@@ -4,6 +4,51 @@ const fragranceGrid = document.getElementById('fragrance-grid');
 const fragranceCount = document.getElementById('fragrance-count');
 const fragranceDatalist = document.getElementById('fragrance-datalist');
 
+const librarySelection = new Set();
+const libraryAction = document.getElementById('library-action');
+const pickerId = new URLSearchParams(location.search).get('picker');
+const channel = pickerId && 'BroadcastChannel' in window ? new BroadcastChannel('scents-' + pickerId) : null;
+
+function updateSelection() {
+  const params = new URLSearchParams();
+  librarySelection.forEach(note => params.append('fragrance', note));
+  libraryAction.hidden = !librarySelection.size;
+  libraryAction.querySelector('span').textContent = librarySelection.size + ' selected';
+  libraryAction.querySelector('a').href = '/shop?' + params + '#custom-care';
+  for (const button of fragranceGrid.querySelectorAll('[data-note]')) {
+    const chosen = librarySelection.has(button.dataset.note);
+    button.setAttribute('aria-pressed', String(chosen));
+    button.textContent = chosen ? '✓ Selected' : 'Choose this scent';
+  }
+}
+fragranceGrid.addEventListener('click', event => {
+  const button = event.target.closest('[data-note]');
+  if (!button) return;
+  const name = button.dataset.note;
+  if (librarySelection.has(name)) librarySelection.delete(name);
+  else librarySelection.add(name);
+  updateSelection();
+});
+if (channel) {
+  libraryAction.querySelector('a').addEventListener('click', event => {
+    if (event.currentTarget.dataset.fallback) return;
+    event.preventDefault();
+    const link = event.currentTarget;
+    const status = libraryAction.querySelector('span');
+    const timer = setTimeout(() => {
+      status.textContent = 'Original form unavailable.';
+      link.dataset.fallback = 'true';
+      link.textContent = 'Open a new form ↗';
+    }, 2200);
+    channel.onmessage = event => {
+      if (event.data !== 'added') return;
+      clearTimeout(timer);
+      status.textContent = 'Added. Return to your shop tab.';
+    };
+    channel.postMessage([...librarySelection]);
+  });
+}
+
 let fragranceCollections = [];
 let activeFragranceCollection = 'all';
 
@@ -33,7 +78,7 @@ function renderFragranceGrid() {
   const query = normalizeValue(fragranceSearch && fragranceSearch.value);
   const items = allFragranceNotes()
     .filter((item) => activeFragranceCollection === 'all' || item.slug === activeFragranceCollection)
-    .filter((item) => !query || normalizeValue(item.note + ' ' + item.title).includes(query))
+    .filter((item) => !query || normalizeValue(item.note + ' ' + item.title + ' ' + (scentGuide[item.note] || '')).includes(query))
     .sort((a, b) => a.note.localeCompare(b.note, undefined, { sensitivity: 'base' }));
 
   fragranceGrid.innerHTML = items
@@ -41,12 +86,13 @@ function renderFragranceGrid() {
       return `<article class="fragrance-note-card">
         <span>${item.title}</span>
         <h3>${item.note}</h3>
-        <p>Use this scent in a custom body oil, butter, balm or fragrance-led product.</p>
-        <a class="btn btn--sm btn--secondary" href="/shop?fragrance=${encodeURIComponent(item.note)}#custom-care">Choose this scent</a>
+        <p>${scentGuide[item.note] || item.title}</p>
+        <button type="button" class="btn btn--sm btn--secondary" data-note="${item.note}">Choose this scent</button>
       </article>`;
     })
     .join('');
 
+  updateSelection();
   if (fragranceCount) {
     fragranceCount.textContent = `${items.length} fragrance${items.length === 1 ? '' : 's'} shown`;
   }

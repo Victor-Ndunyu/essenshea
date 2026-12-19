@@ -1,0 +1,24 @@
+.scent-picker {display:grid;gap:10px;min-width:0;text-align:left;grid-template-columns:minmax(0,1fr);font:400 16px/1.45 Jost,sans-serif}
+.scent-picker :is(.form-label,.body-sm,.form-input) {margin:0}
+.scent-picker small {display:block;font:400 14px/1.35 Jost,sans-serif;color:inherit;opacity:.85}
+.scent-picker .inline-link {justify-self:start;text-decoration:underline;text-underline-offset:4px;margin-bottom:14px}
+#scent-menu {border-block:1px solid currentColor;padding:0}
+#scent-menu summary {display:flex;align-items:center;justify-content:space-between;min-height:50px;cursor:pointer;font-weight:500}
+#scent-menu summary::-webkit-details-marker {display:none}
+#scent-menu summary::after {content:'+';font:24px Jost,sans-serif}
+#scent-menu[open] summary::after {content:'−'}
+#scent-menu[open] {padding-bottom:12px}
+#scent-feedback {margin:10px 0}
+#custom-fragrance-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));max-height:min(32dvh,300px);overflow:auto;min-width:0;padding:0;margin:0;border:0;gap:0 14px;scrollbar-width:thin}
+#custom-fragrance-options label:not([hidden]),.scent-picker .scent-none {display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer;text-transform:none;letter-spacing:0;font:400 16px/1.35 Jost,sans-serif;color:inherit;margin:0}
+#custom-fragrance-options label:not([hidden]) {padding:10px 4px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+#custom-fragrance-options label[hidden],#selected-scents:empty {display:none}
+#custom-request-form .scent-picker input[type=checkbox] {appearance:auto;width:19px;height:19px;min-height:0;margin:0;padding:0;flex:none;accent-color:#987136}
+.scent-picker :is(label:has(:disabled),input:disabled) {opacity:.58;cursor:default}
+#selected-scents {display:flex;flex-wrap:wrap;gap:7px}
+#selected-scents button {background:transparent;color:inherit;border:1px solid currentColor;padding:7px 12px;min-height:40px;font:400 15px Jost,sans-serif;cursor:pointer}
+#selected-scents button:hover,#custom-fragrance-options label:hover {background:color-mix(in srgb,currentColor 8%,transparent)}
+.scent-picker :focus-visible {outline:2px solid currentColor;outline-offset:2px}
+#library-action:not([hidden]) {display:flex;position:sticky;top:90px;z-index:4;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;background:var(--ink);color:var(--ivory);margin-block:14px}
+#library-action a {color:inherit;text-decoration:underline;text-underline-offset:4px}
+#fragrance-grid button[aria-pressed=true] {background:var(--ink);color:var(--ivory)}

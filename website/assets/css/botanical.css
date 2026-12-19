@@ -565,8 +565,8 @@ body #cart-popup {width:min(510px,100vw);--gutter:clamp(18px,5.5vw,32px);scrollb
   width:var(--w); aspect-ratio:4/5; z-index:var(--layer);
   transform:translate(-50%,-50%) perspective(950px)
     translate3d(calc(var(--mx)*var(--travel)),calc(var(--my)*var(--travel)),var(--z))
-    rotateX(calc(var(--my)*-5deg)) rotateY(calc(var(--mx)*7deg)) rotateZ(var(--angle));
-  transition:transform .48s cubic-bezier(.2,.7,.2,1),filter .35s;
+    rotateX(calc(var(--my)*-3deg)) rotateY(calc(var(--mx)*4deg)) rotateZ(var(--angle));
+  transition:translate .65s cubic-bezier(.22,.7,.25,1),scale .65s cubic-bezier(.22,.7,.25,1),filter .55s,box-shadow .6s;
   box-shadow:0 16px 32px -12px rgb(20 13 6 / 36%),0 4px 8px rgb(20 13 6 / 10%);
 }
 .blend-space a img {display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
@@ -575,7 +575,7 @@ body #cart-popup {width:min(510px,100vw);--gutter:clamp(18px,5.5vw,32px);scrollb
 .blend-space a[data-plane="near"] {--layer:3;--z:50px;--travel:19px}
 .blend-space a:focus-visible {z-index:5;outline:3px solid var(--gold);outline-offset:5px;filter:none}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .blend-space a:hover {z-index:4;filter:none;--z:65px;--angle:0deg}
+  .blend-space a:hover {translate:0 -6px;scale:1.045;filter:brightness(1.06);box-shadow:0 24px 40px -14px rgb(20 13 6 / 46%)}
 }
 @media(max-width:720px) {
   .blend-space {aspect-ratio:.83}

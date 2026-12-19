@@ -467,17 +467,120 @@ async function loadShopData() {
   }
 }
 
+const pickedScents = new Set();
+const scentSearch = document.getElementById('scent-search');
+const extraScents = document.getElementById('extra-scents');
+const noScent = document.getElementById('no-scent');
+const selectedScents = document.getElementById('selected-scents');
+const scentCount = document.getElementById('scent-count');
+const scentMenu = document.getElementById('scent-menu');
+const scentRows = [];
+
+function refreshScents() {
+  selectedScents.replaceChildren();
+  for (const name of pickedScents) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.textContent = name + ' ×';
+    chip.setAttribute('aria-label', 'Remove ' + name);
+    chip.onclick = () => {
+      const next = chip.nextElementSibling;
+      pickedScents.delete(name);
+      refreshScents();
+      (Array.from(selectedScents.children).find(el => el.textContent === next?.textContent)
+        || selectedScents.lastElementChild || scentMenu.querySelector('summary')).focus();
+    };
+    selectedScents.append(chip);
+  }
+  scentCount.textContent = pickedScents.size ? pickedScents.size + ' selected' : 'Browse scents';
+  for (const row of scentRows) row.input.checked = pickedScents.has(row.name);
+  noScent.disabled = Boolean(pickedScents.size || extraScents.value.trim());
+  if (noScent.disabled) noScent.checked = false;
+  extraScents.disabled = noScent.checked;
+  customFragranceOptions.disabled = noScent.checked;
+}
+
 async function loadFragranceOptions() {
   if (!customFragranceOptions) return;
+  const incoming = new URLSearchParams(location.search).getAll('fragrance').filter(Boolean);
+  const feedback = document.getElementById('scent-feedback');
+  customRequestForm.addEventListener('reset', () => {
+    pickedScents.clear();
+    scentMenu.open = false;
+    queueMicrotask(() => {
+      refreshScents();
+      scentSearch.dispatchEvent(new Event('input'));
+    });
+  });
+  noScent.onchange = refreshScents;
+  extraScents.oninput = () => {
+    noScent.disabled = Boolean(pickedScents.size || extraScents.value.trim());
+  };
+  scentSearch.onkeydown = event => { if (event.key === 'Enter') event.preventDefault(); };
   try {
     const response = await fetch('/data/fragrances.json');
+    if (!response.ok) throw new Error();
     const data = await response.json();
-    const notes = [...new Set((data.collections || []).flatMap((collection) => collection.notes || []))]
-      .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
-    customFragranceOptions.innerHTML = notes.map((note) => '<option value="' + note + '"></option>').join('');
-  } catch (error) {
-    console.error('Unable to load fragrance options', error);
+    const names = new Map();
+    for (const group of data.collections) {
+      for (const name of group.notes) {
+        if (!names.has(name)) names.set(name, []);
+        names.get(name).push(group.title);
+      }
+    }
+    if (!names.size) throw new Error();
+    for (const [name, groups] of [...names].sort(([a], [b]) => a.localeCompare(b))) {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.value = name;
+      const copy = document.createElement('span');
+      copy.textContent = name;
+      const hint = document.createElement('small');
+      hint.textContent = scentGuide[name] || groups.join(' · ');
+      copy.append(hint);
+      label.append(input, copy);
+      customFragranceOptions.append(label);
+      scentRows.push({label, input, name, terms: [name, hint.textContent, ...groups].join(' ').toLowerCase()});
+      input.onchange = () => {
+        if (input.checked) pickedScents.add(name);
+        else pickedScents.delete(name);
+        refreshScents();
+      };
+    }
+    if ('BroadcastChannel' in window && window.crypto?.randomUUID) {
+      const id = crypto.randomUUID();
+      const channel = new BroadcastChannel('scents-' + id);
+      document.querySelector('.scent-picker a').href = '/fragrances?picker=' + id;
+      channel.onmessage = event => {
+        if (!Array.isArray(event.data)) return;
+        const additions = event.data.filter(name => names.has(name));
+        if (!additions.length) return;
+        additions.forEach(name => pickedScents.add(name));
+        refreshScents();
+        channel.postMessage('added');
+      };
+    }
+    for (const value of incoming) {
+      const match = scentRows.find(row => row.name.toLowerCase() === value.trim().toLowerCase());
+      if (match) pickedScents.add(match.name);
+      else extraScents.value = [extraScents.value, value].filter(Boolean).join(', ');
+    }
+    scentSearch.oninput = () => {
+      const term = scentSearch.value.trim().toLowerCase();
+      let count = 0;
+      for (const row of scentRows) {
+        row.label.hidden = !row.terms.includes(term);
+        if (!row.label.hidden) count++;
+      }
+      feedback.textContent = count ? count + (count === 1 ? ' match' : ' matches') : 'No matches. Request this scent below.';
+    };
+    scentSearch.oninput();
+  } catch {
+    feedback.textContent = 'The library is unavailable. Type your scents below instead.';
+    extraScents.value = [...incoming, extraScents.value].filter(Boolean).join(', ');
   }
+  refreshScents();
 }
 
 const cart = [];
@@ -784,11 +887,6 @@ function applyShopDeepLinks() {
   renderConcernChips();
   renderShopProducts();
 
-  if (fragrance) {
-    var customFragrance = document.getElementById('custom-fragrance');
-    if (customFragrance) customFragrance.value = fragrance;
-  }
-
   if (fragrance || focus === 'custom') {
     var customSection = document.getElementById('custom-care');
     if (customSection) {
@@ -849,7 +947,16 @@ async function handleCustomRequestSubmit(event) {
   const email = formData.get('email').trim();
   const productType = formData.get('productType');
   const details = formData.get('details').trim();
-  const fragrance = (formData.get('fragrance') || '').trim();
+  const notes = [
+    pickedScents.size ? 'Selected scents: ' + [...pickedScents].join(', ') : '',
+    extraScents.value.trim() ? 'Unlisted scents (check sourcing): ' + extraScents.value.trim() : '',
+    noScent.checked ? 'No added fragrance' : '',
+    'Details: ' + details,
+  ].filter(Boolean).join(' | ');
+  if (notes.length > 2000) {
+    customRequestStatus.textContent = 'Please shorten your request by ' + (notes.length - 2000) + ' characters so all your preferences reach us.';
+    return;
+  }
   const submitBtn = document.getElementById('custom-submit');
 
   if (!name || !email || !details) {
@@ -876,7 +983,7 @@ async function handleCustomRequestSubmit(event) {
           name: name,
           contact: email,
           email: email,
-          notes: details + (fragrance ? ' | Preferred fragrance: ' + fragrance : ''),
+          notes,
         },
         type: 'custom',
       }),

@@ -1,5 +1,3 @@
-import { getVercelOidcToken } from '@vercel/oidc';
-
 export type AiProviderName = 'nvidia' | 'huggingface' | 'gateway';
 
 export type ModelAttempt = {
@@ -178,7 +176,7 @@ export function getModelAttempts(env: Environment = process.env): ModelAttempt[]
 // Vercel Functions carry fresh OIDC tokens in request context, not necessarily env.
 export async function getRuntimeModelAttempts(
   env: Environment = process.env,
-  readToken: () => Promise<string> = getVercelOidcToken,
+  readToken: () => Promise<string> = async () => (await import('@vercel/oidc')).getVercelOidcToken(),
 ): Promise<ModelAttempt[]> {
   if (!nonEmpty(env.AI_GATEWAY_API_KEY) && env.VERCEL === '1') {
     try {
