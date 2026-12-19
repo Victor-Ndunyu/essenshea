@@ -364,7 +364,8 @@ function applyShopData(data) {
     categories.forEach((category) => {
       shopCollections.push({
         title: category.title,
-        copy: category.description || 'Discover premium Essenshea products.',
+        image: category.image || (category.products || []).find(p => p.image)?.image || '/assets/images/essenshea-logo.jpg',
+        count: (category.products || []).length,
         link: '/shop?category=' + encodeURIComponent(category.slug) + '#shop-products',
       });
 
@@ -613,15 +614,14 @@ function restoreCart() {
 
 function renderShopCollections() {
   if (!shopCollectionsRoot) return;
-  shopCollectionsRoot.innerHTML = shopCollections
-    .map(function(item) {
-      return '<article class="discover-card">'
-        + '<h3>' + item.title + '</h3>'
-        + '<p>' + item.copy + '</p>'
-        + '<a href="' + item.link + '">Browse collection</a>'
-        + '</article>';
-    })
-    .join('');
+  shopCollectionsRoot.innerHTML = shopCollections.map(function(item) {
+    const count = item.count + (item.count === 1 ? ' product' : ' products');
+    return '<a class="collection-entry" href="' + escapeHtml(item.link) + '">'
+      + '<span class="collection-photo"><img src="' + escapeHtml(item.image) + '" alt="" loading="lazy" decoding="async"></span>'
+      + '<span class="collection-title">' + escapeHtml(item.title) + '</span>'
+      + '<span class="collection-count">' + count + '</span>'
+      + '<span class="collection-arrow" aria-hidden="true">↗</span></a>';
+  }).join('');
 }
 
 function renderConcernChips() {
