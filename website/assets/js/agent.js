@@ -50,13 +50,13 @@ function createAgentMarkup() {
     <aside id="agent-panel" role="dialog" aria-label="Essenshea assistant" class="agent-panel hidden" aria-hidden="true">
       <div class="agent-header">
         <div>
-          <p class="eyebrow">Essenshea Assistant</p>
-          <h2>How can I help today?</h2>
+          <p class="eyebrow">Essenshea</p>
+          <h2>Personal shopping</h2>
         </div>
         <button id="agent-close" class="agent-panel-close" aria-label="Close assistant">&times;</button>
       </div>
       <div class="agent-status-bar">
-        <span>Essenshea Care</span>
+        <span>Shopping assistant</span>
         <span id="agent-status" role="status" aria-live="polite">Ready to help</span>
       </div>
       <div class="agent-body">
@@ -68,7 +68,7 @@ function createAgentMarkup() {
           <button type="button" data-agent-prompt="Help me make a custom order">Custom order</button>
         </div>
         <form id="agent-send-form" class="agent-send-form">
-          <input id="agent-input" type="text" placeholder="Type your question..." aria-label="Agent message input" maxlength="2000" />
+          <input id="agent-input" type="text" placeholder="Ask about a product…" aria-label="Agent message input" maxlength="2000" />
           <button type="submit" class="btn btn--primary">Send</button>
         </form>
       </div>
@@ -369,7 +369,7 @@ async function initializeAgent() {
     document.getElementById('agent-send-form')?.requestSubmit();
   });
 
-  addAgentMessage('assistant', 'Welcome to Essenshea! I can help you browse products, explore custom care, or find ordering details. What are you looking for today?');
+  addAgentMessage('assistant', 'What are you looking for today? Tell me about a scent, a texture or your budget and I’ll help you choose.');
   try {
     const response = await fetch('/api/catalog');
     if (!response.ok) throw new Error('Catalogue unavailable');
@@ -522,7 +522,7 @@ function createCartWidgetMarkup() {
     + '<div id="site-notice" class="site-notice hidden" role="status" aria-live="polite"></div>'
     + '<aside id="cart-popup" role="dialog" aria-label="Your request list" class="cart-popup hidden" aria-hidden="true">'
     + '<div class="cart-popup-header">'
-    + '<h2>Your request list</h2>'
+    + '<div><p id="cart-step">01 / 02 · Review</p><h2 id="cart-heading">Your request list</h2></div>'
     + '<button id="cart-popup-close" class="cart-popup-close" aria-label="Close">&times;</button>'
     + '</div>'
     + '<div id="cart-popup-body" class="cart-popup-body">'
@@ -534,12 +534,14 @@ function createCartWidgetMarkup() {
     + '<strong id="cart-popup-total" class="cart-popup-total">KSh 0</strong>'
     + '<span id="cart-popup-note">Ready to request when you are.</span>'
     + '</div>'
-    + '<form id="cart-popup-form" class="cart-popup-form">'
+    + '<button type="button" id="cart-next" class="btn btn--primary">Continue to details</button>'
+    + '<button type="button" id="cart-back" hidden>← Edit items</button>'
+    + '<form hidden id="cart-popup-form" class="cart-popup-form">'
     + '<label for="cart-customer-name">Full name</label>'
     + '<input id="cart-customer-name" name="name" type="text" autocomplete="name" maxlength="120" required />'
     + '<label for="cart-customer-phone">Phone or WhatsApp number</label>'
     + '<input id="cart-customer-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required />'
-    + '<label for="cart-fulfilment">How should we fulfil this request?</label>'
+    + '<label for="cart-fulfilment">Delivery or pickup?</label>'
     + '<select id="cart-fulfilment" name="fulfilmentMethod">'
     + '<option value="delivery">Delivery</option>'
     + '<option value="pickup">Pickup</option>'
@@ -550,9 +552,10 @@ function createCartWidgetMarkup() {
     + '<input id="cart-delivery-location" name="deliveryLocation" type="text" autocomplete="address-level2" maxlength="200" required />'
     + '</div>'
     + '<label for="cart-order-notes">Order notes <span>(optional)</span></label>'
-    + '<textarea id="cart-order-notes" name="notes" rows="2" maxlength="500" placeholder="Delivery instructions, preferred contact time, or anything we should know"></textarea>'
+    + '<textarea id="cart-order-notes" name="notes" rows="2" maxlength="500" placeholder="Preferred sizes, delivery instructions or contact time"></textarea>'
     + '<label class="consent-check"><input name="ecoRewardsOptIn" type="checkbox" /> <span>Keep my purchase history so Essenshea can check Eco-Rewards refill eligibility.</span></label>'
     + '<div class="form-honeypot" aria-hidden="true"><input name="companyWebsite" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" /></div>'
+    + '<p class="request-explanation">No payment now. We’ll confirm availability, delivery costs and your final total before payment.</p>'
     + '<button id="cart-popup-checkout" class="btn btn--primary" type="submit" disabled>Send request</button>'
     + '<p id="cart-popup-status" class="form-status" role="status" aria-live="polite"></p>'
     + '</form>'
@@ -620,7 +623,7 @@ function renderCartPopup() {
       + '<div class="cart-item__info">'
       + '<strong>' + cartText(item.title) + '</strong>'
       + '<b>' + (typeof item.unitPrice === 'number' ? 'KSh ' + (item.quantity * item.unitPrice).toLocaleString('en-KE') : 'Price on request') + '</b>'
-      + '<span>' + (cartText(item.statusText) || (item.available ? 'Available - will be prepared for shipment.' : 'Made to order - will be queued and scheduled.')) + '</span>'
+      + '<span>' + (cartText(item.statusText) || (item.available ? 'Availability confirmed after request' : 'Size and availability to confirm')) + '</span>'
       + '</div>'
       + '<div class="cart-item__actions">'
       + '<button class="cart-quantity" type="button" data-cart-action="decrease" data-id="' + cartText(item.id) + '" aria-label="Remove one">&minus;</button>'
@@ -637,11 +640,12 @@ function renderCartPopup() {
     return sum + (typeof item.unitPrice === 'number' ? item.unitPrice * item.quantity : 0);
   }, 0);
   var requestPriceCount = cart.filter(function(item) { return typeof item.unitPrice !== 'number'; }).length;
-  if (totalLabel) totalLabel.textContent = 'Estimated total: KSh ' + pricedTotal.toLocaleString('en-KE');
+  if (totalLabel) totalLabel.textContent = requestPriceCount === cart.length ? 'Price to be confirmed' :
+    (requestPriceCount ? 'Priced items: KSh ' : 'Estimated total: KSh ') + pricedTotal.toLocaleString('en-KE');
   if (note) note.textContent = requestPriceCount
     ? requestPriceCount + ' item' + (requestPriceCount === 1 ? '' : 's') + ' will be priced after review.'
     : 'Taxes or delivery, if applicable, are confirmed before payment.';
-  if (checkout) checkout.disabled = false;
+  if (checkout && !checkout.form.hasAttribute('aria-busy')) checkout.disabled = false;
 }
 
 function trackEssensheaEvent(eventType, details) {
@@ -664,7 +668,7 @@ function submitCartPopup(event) {
   var form = document.getElementById('cart-popup-form');
   var checkout = document.getElementById('cart-popup-checkout');
   var status = document.getElementById('cart-popup-status');
-  if (!form || !form.reportValidity()) return;
+  if (!form || form.hidden || checkout.disabled || !form.reportValidity()) return;
   var formData = new FormData(form);
   if (formData.get('companyWebsite')) return;
   trackEssensheaEvent('checkout_started', {
@@ -673,6 +677,7 @@ function submitCartPopup(event) {
   if (formData.get('ecoRewardsOptIn') === 'on') {
     trackEssensheaEvent('eco_rewards_interest', { metadata: { source: 'website_cart' } });
   }
+  form.setAttribute('aria-busy','true');
   if (checkout) { checkout.disabled = true; checkout.textContent = 'Sending\u2026'; }
   if (status) status.textContent = 'Saving your request and alerting Essenshea\u2026';
 
@@ -722,6 +727,7 @@ function submitCartPopup(event) {
       updateCartWidget();
       renderCartPopup();
       form.reset();
+      form.elements.fulfilmentMethod.dispatchEvent(new Event('change'));
       localStorage.removeItem(CHECKOUT_DRAFT_KEY);
       if (status) status.textContent = result.message;
     } else {
@@ -732,6 +738,7 @@ function submitCartPopup(event) {
     if (status) status.textContent = 'Connection failed. Your request list is still saved; please try again.';
   })
   .finally(function() {
+    form.removeAttribute('aria-busy');
     if (checkout) { checkout.disabled = false; checkout.textContent = 'Send request'; }
   });
 }
@@ -748,6 +755,7 @@ function initializeCartWidget() {
   if (widget) {
     widget.addEventListener('click', function(e) {
       e.stopPropagation();
+      showDetails(false);
       renderCartPopup();
       var isOpen = popup && !popup.classList.contains('hidden');
       if (isOpen) {
@@ -789,6 +797,8 @@ function initializeCartWidget() {
         updateCartWidget();
         renderCartPopup();
         window.dispatchEvent(new CustomEvent('essenshea-cart-update'));
+        const replacement = Array.from(popup.querySelectorAll('[data-cart-action]')).find(el => el.dataset.id === quantityBtn.dataset.id && el.dataset.cartAction === quantityBtn.dataset.cartAction);
+        (replacement || closeBtn).focus({preventScroll:true});
       }
       return;
     }
@@ -819,7 +829,26 @@ function initializeCartWidget() {
   var fulfilmentSelect = document.getElementById('cart-fulfilment');
   var locationInput = document.getElementById('cart-delivery-location');
   var locationGroup = document.getElementById('cart-location-group');
+  function showDetails(details) {
+    if (checkoutForm.hasAttribute('aria-busy')) details = true;
+    popup.classList.toggle('is-details', details);
+    document.getElementById('cart-step').textContent = details ? '02 / 02 · Details' : '01 / 02 · Review';
+    document.getElementById('cart-heading').textContent = details ? 'Your details' : 'Your request list';
+    document.getElementById('cart-next').hidden = details;
+    document.getElementById('cart-back').hidden = !details;
+    checkoutForm.hidden = !details;
+    document.getElementById('cart-popup-body').hidden = details;
+    popup.scrollTop = 0;
+  }
   if (checkoutForm) {
+    document.getElementById('cart-next').addEventListener('click', function() {
+      showDetails(true);
+      document.getElementById('cart-customer-name').focus({preventScroll:true});
+    });
+    document.getElementById('cart-back').addEventListener('click', function() {
+      showDetails(false);
+      closeBtn.focus({preventScroll:true});
+    });
     checkoutForm.addEventListener('submit', submitCartPopup);
     var draft = loadCheckoutDraft();
     Object.keys(draft).forEach(function(key) {

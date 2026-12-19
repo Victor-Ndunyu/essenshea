@@ -177,10 +177,10 @@ const concernOptions = [
 ];
 
 const routineOptions = [
-  { id: 'dry-skin', title: 'Daily moisture pairing', copy: 'Layer a nourishing oil with a body butter to help seal in moisture.', concerns: ['dry-skin'], categories: ['body-oils-and-tonics', 'body-butters-and-balms'], limit: 2 },
-  { id: 'hair-growth', title: 'Scalp and hair pairing', copy: 'Pair targeted scalp care with a nourishing hair product for a simple weekly routine.', concerns: ['hair-growth', 'scalp-comfort'], categories: ['haircare', 'carrier-oils'], limit: 2 },
-  { id: 'glow', title: 'Body glow pairing', copy: 'Combine lightweight body care products selected for radiance and everyday softness.', concerns: ['glow'], categories: ['body-oils-and-tonics', 'body-butters-and-balms'], limit: 2 },
-  { id: 'gift', title: 'Easy gifting edit', copy: 'A small, thoughtful selection that makes choosing an Essenshea gift less complicated.', concerns: ['gifts', 'fragrance'], categories: ['gift-sets', 'fragrances'], limit: 2 },
+  {title:'Shea, two textures',copy:'A pourable oil for everyday use and whipped butter for a richer finish. Both leave out added fragrance.',slugs:['shea-body-oil-150ml','raw-whipped-shea-butter-250ml']},
+  {title:'Mist and serum',copy:'A rosemary spray for a light refresh, with an oil-based serum for the ends of your hair.',slugs:['rosemary-hair-pritz-100ml','hair-growth-serum-100ml']},
+  {title:'A sandalwood duo',copy:'Keep one warm scent across a light tonic and a richer balm. Both belong to the Oak & Amber collection.',slugs:['oak-and-amber-body-tonic-for-men-200ml','oak-and-amber-body-balm-for-men-250ml']},
+  {title:'Fruit and flowers',copy:'Choose the light floral oil for daytime and lavender shea for a richer evening texture.',slugs:['fruits-and-lilies-body-oil-150ml','lavender-whipped-shea-butter-250ml']}
 ];
 
 function createProductId(value) {
@@ -254,14 +254,14 @@ function productStatusLabel(product) {
     if (product.stock <= 3) return 'Only ' + product.stock + ' left';
     return 'In stock: ' + product.stock;
   }
-  return product.available ? 'Available' : 'Made to order';
+  return product.available ? 'Available' : 'Confirm with us';
 }
 
 function productFulfilmentText(product) {
   if (product.availableByOrder) return 'Available by order. Essenshea will confirm the preparation timeline.';
   if (typeof product.stock === 'number' && product.stock <= 0) return 'Currently out. You can still request it and Essenshea will confirm the next availability.';
   if (product.available) return 'Available now. Add to your request list and Essenshea will confirm availability.';
-  return 'Made to order. Essenshea will confirm price and schedule production after your request.';
+  return 'Tell us your preferred size in the order notes. We’ll confirm price and availability before payment.';
 }
 
 function splitProductDescription(description) {
@@ -278,36 +278,46 @@ function splitProductDescription(description) {
 }
 
 function getRelatedProducts(product, limit) {
-  return shopProducts
-    .filter(function(item) { return item.id !== product.id; })
-    .map(function(item) {
-      const sharedConcerns = item.concerns.filter(function(concern) { return product.concerns.includes(concern); }).length;
-      const categoryScore = item.categorySlug === product.categorySlug ? 1 : 0;
-      return { item: item, score: sharedConcerns * 2 + categoryScore + Number(item.available) * 0.25 };
-    })
-    .filter(function(entry) { return entry.score > 0; })
-    .sort(function(a, b) { return b.score - a.score || a.item.title.localeCompare(b.item.title); })
-    .slice(0, limit || 3)
-    .map(function(entry) { return entry.item; });
+  const matches = new Map();
+  const offer = (item, reason) => {
+    if (item && item.id !== product.id && item.slug !== 'fragrances' && !(item.stock != null && item.stock <= 0) && !matches.has(item.id))
+      matches.set(item.id, { ...item, reason });
+  };
+  const families = [
+    ['midnight-creed-', 'Matching smoky chamomile scent'],
+    ['wood-and-spice-', 'Matching cedarwood scent'],
+    ['oak-and-amber-', 'Matching sandalwood scent']
+  ];
+  for (const [prefix, reason] of families) {
+    if (product.slug?.startsWith(prefix)) shopProducts.filter(p => p.slug?.startsWith(prefix)).forEach(p => offer(p,reason));
+  }
+  for (const pair of routineOptions) {
+    if (pair.slugs.includes(product.slug)) getRoutineProducts(pair).forEach(p => offer(p,pair.title));
+  }
+  const groups = [
+    ['Sweet scents','bubblegum-whipped-shea-butter-250ml','strawberry-shortcake-body-oil-150ml','chocolate-fudge-body-oil-150ml'],
+    ['Jewellery and a rose','gift-set-1','gift-set-2'],
+    ['Watch and grooming gifts','gift-set-3','gift-set-4','gift-set-5'],
+    ['Beard care','beard-elixir-for-men-50ml','gift-set-4','gift-set-5'],
+    ['Compare shea origins','raw-ghana-shea-butter','raw-ugandan-shea-butter'],
+    ['Compare castor oils','yellow-castor-oil','jamaican-black-castor-oil'],
+    ['Fresh herbal notes','peppermint-essential-oil','mint-essential-oil','rosemary-essential-oil','eucalyptus-essential-oil'],
+    ['Wood and resin','sandalwood-essential-oil','cedarwood-essential-oil','frankincense-essential-oil']
+  ];
+  for (const [reason,...slugs] of groups) if (slugs.includes(product.slug))
+    slugs.forEach(slug => offer(shopProducts.find(p => p.slug === slug),reason));
+  if (!['haircare','gift-sets'].includes(product.categorySlug)) {
+    const terms = String(product.slug || '').split('-').filter(t => t.length > 3 && !/^(essential|body|whipped|butter|tonic|balm|fragrance|unrefined)$/.test(t));
+    shopProducts.filter(p => p.categorySlug === product.categorySlug && p.slug)
+      .map(p => ({p,score:terms.filter(t => p.slug.split('-').includes(t)).length * 3 +
+        p.concerns.filter(c => product.concerns.includes(c)).length + Number(p.available)}))
+      .sort((a,b) => b.score-a.score).forEach(({p}) => offer(p,'Compare within '+product.category));
+  }
+  return Array.from(matches.values()).slice(0,limit || 3);
 }
 
 function getRoutineProducts(routine) {
-  const chosen = [];
-  routine.categories.forEach(function(categorySlug) {
-    const match = shopProducts.find(function(product) {
-      return !chosen.includes(product)
-        && product.categorySlug === categorySlug
-        && product.concerns.some(function(concern) { return routine.concerns.includes(concern); });
-    });
-    if (match) chosen.push(match);
-  });
-  if (chosen.length < routine.limit) {
-    shopProducts.forEach(function(product) {
-      if (chosen.length >= routine.limit || chosen.includes(product)) return;
-      if (product.concerns.some(function(concern) { return routine.concerns.includes(concern); })) chosen.push(product);
-    });
-  }
-  return chosen.slice(0, routine.limit);
+  return routine.slugs.map(slug => shopProducts.find(p => p.slug === slug && (p.stock == null || p.stock > 0))).filter(Boolean);
 }
 
 function renderShopRoutines() {
@@ -319,12 +329,12 @@ function renderShopRoutines() {
     shopRoutinesRoot.innerHTML = '';
     return;
   }
-  shopRoutinesRoot.innerHTML = '<div class="shop-routines__header"><span class="label">Guided pairings</span><h2>Start with a simple routine.</h2><p>These are practical shopping suggestions, not medical treatment plans. Open each product to check whether it suits you.</p></div>'
+  shopRoutinesRoot.innerHTML = '<div class="shop-routines__header"><span class="label">Guided pairings</span><h2>Better together.</h2><p>Explore each product or add both to your request.</p></div>'
     + '<div class="shop-routines__grid">'
     + routines.map(function(routine) {
       return '<article class="routine-card">'
         + '<h3>' + routine.title + '</h3><p>' + routine.copy + '</p>'
-        + '<ul>' + routine.products.map(function(product) { return '<li>' + product.title + '</li>'; }).join('') + '</ul>'
+        + '<ul>' + routine.products.map(function(product) { return '<li><button type="button" class="product-open" data-id="' + escapeHtml(product.id) + '">' + escapeHtml(product.title) + '</button></li>'; }).join('') + '</ul>'
         + '<button class="btn btn--sm btn--secondary routine-add" type="button" data-products="' + routine.products.map(function(product) { return product.id; }).join(',') + '">Add pairing to request</button>'
         + '</article>';
     }).join('')
@@ -687,13 +697,14 @@ function openProductModal(productId) {
   modalImage.alt = product.title;
   const descriptionParts = splitProductDescription(product.description);
   if (Array.isArray(product.explicitBenefits)) descriptionParts.benefits = product.explicitBenefits;
-  if (typeof product.explicitIngredients === 'string') descriptionParts.ingredients = product.explicitIngredients;
+  if (product.explicitIngredients) descriptionParts.ingredients = product.explicitIngredients;
   const related = getRelatedProducts(product, 3);
-  modalDescription.textContent = product.descriptionExcerpt;
+  modalDescription.textContent = product.description.split(/ingredients?:/i)[0].trim() || product.descriptionExcerpt;
+  if (!Array.isArray(product.explicitBenefits)) descriptionParts.benefits = [];
   modalDetails.innerHTML = '<div><span>Price</span><strong>' + escapeHtml(product.priceText) + '</strong></div>'
     + '<div><span>Availability</span><strong>' + productStatusLabel(product) + '</strong></div>'
     + (product.bestFor && product.bestFor.length ? '<div><span>Best for</span><strong>' + product.bestFor.map(escapeHtml).join(', ') + '</strong></div>' : '')
-    + (product.variants.length ? '<div><span>Sizes</span><strong>' + product.variants.map(escapeHtml).join(', ') + '</strong></div>' : '');
+    + (product.variants.length ? '<div><span>Size guide</span><strong>' + product.variants.map(escapeHtml).join('<br>') + '</strong></div>' : '');
   modalBenefits.innerHTML = descriptionParts.benefits.length
     ? '<h3>Benefits and product notes</h3><ul>' + descriptionParts.benefits.map(function(benefit) { return '<li>' + escapeHtml(benefit) + '</li>'; }).join('') + '</ul>'
     : '';
@@ -702,7 +713,7 @@ function openProductModal(productId) {
     + '<p>' + productFulfilmentText(product) + '</p>';
   modalRelated.innerHTML = related.length
     ? '<h3>You may also like</h3><div class="product-related-list">' + related.map(function(item) {
-      return '<button type="button" class="product-related-item" data-related-id="' + escapeHtml(item.id) + '"><img src="' + escapeHtml(item.image) + '" alt="" loading="lazy" decoding="async"><span><strong>' + escapeHtml(item.title) + '</strong><small>' + escapeHtml(item.priceText) + '</small></span></button>';
+      return '<button type="button" class="product-related-item" data-related-id="' + escapeHtml(item.id) + '"><img src="' + escapeHtml(item.image) + '" alt="" loading="lazy" decoding="async"><span><strong>' + escapeHtml(item.title) + '</strong><small>' + escapeHtml(item.reason) + ' · ' + escapeHtml(item.priceText) + '</small></span></button>';
     }).join('') + '</div>'
     : '';
   modalAction.textContent = 'Add to request';
