@@ -552,3 +552,54 @@ body #cart-popup {width:min(510px,100vw);--gutter:clamp(18px,5.5vw,32px);scrollb
   #cart-popup:not(.hidden):not(.is-details) {display:block;overflow-y:auto}
   #cart-popup .cart-popup-body {overflow:visible}
 }
+
+
+/* Journal photographs. Each link owns its entire visible photograph. */
+.blend-space {
+  position:relative; isolation:isolate; width:100%; max-width:1360px;
+  aspect-ratio:2.48; margin:clamp(30px,5vw,76px) auto 0;
+  --mx:0; --my:0;
+}
+.blend-space > a {
+  position:absolute; display:block; left:var(--x); top:var(--y);
+  width:var(--w); aspect-ratio:4/5; z-index:var(--layer);
+  transform:translate(-50%,-50%) perspective(950px)
+    translate3d(calc(var(--mx)*var(--travel)),calc(var(--my)*var(--travel)),var(--z))
+    rotateX(calc(var(--my)*-5deg)) rotateY(calc(var(--mx)*7deg)) rotateZ(var(--angle));
+  transition:transform .48s cubic-bezier(.2,.7,.2,1),filter .35s;
+  box-shadow:0 16px 32px -12px rgb(20 13 6 / 36%),0 4px 8px rgb(20 13 6 / 10%);
+}
+.blend-space a img {display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+.blend-space a[data-plane="far"] {--layer:1;--z:-185px;--travel:-9px;filter:saturate(.78) brightness(.89)}
+.blend-space a[data-plane="mid"] {--layer:2;--z:-35px;--travel:7px}
+.blend-space a[data-plane="near"] {--layer:3;--z:50px;--travel:19px}
+.blend-space a:focus-visible {z-index:5;outline:3px solid var(--gold);outline-offset:5px;filter:none}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .blend-space a:hover {z-index:4;filter:none;--z:65px;--angle:0deg}
+}
+@media(max-width:720px) {
+  .blend-space {aspect-ratio:.83}
+  .blend-space > a {left:var(--sx);top:var(--sy);width:var(--sw)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .blend-space > a {transition:none;transform:translate(-50%,-50%) perspective(950px) translateZ(var(--z)) rotateZ(var(--angle))}
+
+}
+
+/* Checkout: a compact summary followed by evenly spaced field groups. */
+#cart-popup.is-details .cart-popup-footer {padding-block:0 max(28px,env(safe-area-inset-bottom))}
+#cart-popup.is-details .cart-summary {margin:0;padding:18px 0 0;border:0;row-gap:6px}
+#cart-popup.is-details #cart-back {display:block;min-height:44px;width:100%;text-align:left;margin:0 0 20px;padding:8px 0 12px;border-bottom:1px solid var(--sheet-line)}
+#cart-popup.is-details #cart-popup-form {display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:0;padding:0;text-align:left}
+#cart-popup.is-details #cart-popup-form label:not(.consent-check) {margin:0;padding:0}
+#cart-popup.is-details #cart-popup-form :is(input:not([type=checkbox]),select,textarea) {
+  margin:0 0 12px;min-width:0;min-height:48px;padding:11px 14px;line-height:1.45;scroll-margin-block:96px 24px
+}
+#cart-popup.is-details #cart-popup-form select {padding-right:40px}
+#cart-popup.is-details #cart-popup-form #cart-delivery-location {margin-top:7px}
+#cart-popup.is-details #cart-popup-form textarea {min-height:92px;resize:vertical}
+#cart-popup.is-details #cart-popup-form .consent-check {margin:0 0 12px;line-height:1.5;gap:12px}
+#cart-popup.is-details #cart-popup-form .consent-check input {margin:2px 0 0;min-height:0;padding:0}
+#cart-popup.is-details .request-explanation {padding:16px 0 10px}
+#cart-popup.is-details #cart-popup-checkout {min-height:52px;margin:0;width:100%}
+
