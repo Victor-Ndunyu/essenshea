@@ -58,3 +58,16 @@
   #shop-routines .pair-plus {width:32px;height:32px;font-size:23px}
   #shop-routines .routine-add {gap:10px;padding-inline:16px}
 }
+@media(min-width:851px) {
+  #shop-routines .pair-name {min-height:2.64em}
+}
+/* The two original haircare files contain the same photograph of both bottles. */
+#shop-routines .pair-products:has(img[src$="/rosemary_hair_pritz_100ml.jpg"]):has(img[src$="/hair_growth_serum_100ml.jpg"]) {
+  gap:0;
+  & .pair-plus {display:none}
+  & .pair-photo img {width:200%;max-width:none;object-position:center 54%;transition:none;transform:none}
+  & .product-open:last-child img {margin-left:-100%}
+  & .product-open:first-child :is(.pair-name,.pair-price) {padding-right:8px}
+  & .product-open:last-child :is(.pair-name,.pair-price) {padding-left:8px}
+  & .product-open:focus-visible {z-index:1}
+}
