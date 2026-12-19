@@ -22,7 +22,7 @@ test('every storefront surface loads the final calm-luxury design layer', async 
     assert.match(html, /design-system\.js\?v=13/, `${page} is missing the atelier interaction layer`);
     assert.match(html, /name="color-scheme" content="light dark"/, `${page} is missing system theme support`);
     if (page !== 'eco-rewards-admin.html') {
-      assert.match(html, /agent\.js\?v=11/, `${page} is missing the current assistant bundle`);
+      assert.match(html, /agent\.js\?v=12/, `${page} is missing the current assistant bundle`);
     }
   }
 });

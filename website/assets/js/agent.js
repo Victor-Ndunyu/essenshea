@@ -378,6 +378,7 @@ async function initializeAgent() {
     const siteProducts = getSiteProducts(catalogData);
     AGENT_DATA.products = siteProducts.products;
     AGENT_DATA.categories = siteProducts.categories;
+    if (document.querySelector('#cart-popup:not(.hidden)')) updateCartPhotos();
 
   } catch (error) {
     // The chat API can still help even if product shortcuts could not load.
@@ -600,6 +601,17 @@ function cartText(value) {
   return node.innerHTML.replaceAll('"', '&quot;');
 }
 
+function updateCartPhotos() {
+  const products = AGENT_DATA.products || {};
+  const fallback = '/assets/images/essenshea-logo.jpg';
+  document.querySelectorAll('#cart-popup .cart-item__photo').forEach(function(image) {
+    const product = products[image.dataset.slug] ||
+      Object.values(products).find(p => p.name.trim().toLowerCase() === image.dataset.title.trim().toLowerCase());
+    image.onerror = function() { image.onerror = null; image.src = fallback; };
+    image.src = product?.image || fallback;
+  });
+}
+
 function renderCartPopup() {
   var cart = loadCartFromStorage();
   var body = document.getElementById('cart-popup-body');
@@ -620,10 +632,11 @@ function renderCartPopup() {
 
   body.innerHTML = cart.map(function(item) {
     return '<div class="cart-item">'
+      + '<img class="cart-item__photo" width="88" height="110" alt="" data-slug="' + cartText(item.slug || item.id) + '" data-title="' + cartText(item.title) + '">'
       + '<div class="cart-item__info">'
       + '<strong>' + cartText(item.title) + '</strong>'
       + '<b>' + (typeof item.unitPrice === 'number' ? 'KSh ' + (item.quantity * item.unitPrice).toLocaleString('en-KE') : 'Price on request') + '</b>'
-      + '<span>' + (cartText(item.statusText) || (item.available ? 'Availability confirmed after request' : 'Size and availability to confirm')) + '</span>'
+      + (item.quantity > 1 && typeof item.unitPrice === 'number' ? '<span>KSh ' + item.unitPrice.toLocaleString('en-KE') + ' each</span>' : '')
       + '</div>'
       + '<div class="cart-item__actions">'
       + '<button class="cart-quantity" type="button" data-cart-action="decrease" data-id="' + cartText(item.id) + '" aria-label="Remove one">&minus;</button>'
@@ -634,6 +647,7 @@ function renderCartPopup() {
       + '</div>';
   }).join('');
 
+  updateCartPhotos();
   var total = cart.reduce(function(s, i) { return s + i.quantity; }, 0);
   if (count) count.textContent = total + ' item' + (total === 1 ? '' : 's');
   var pricedTotal = cart.reduce(function(sum, item) {
