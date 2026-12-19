@@ -50,6 +50,24 @@ export function mergeCatalogData(source: CatalogData, overrides: CatalogOverride
       availableByOrder: override.available_by_order ?? base?.availableByOrder ?? false,
       hidden: override.hidden ?? base?.hidden ?? false,
     };
+    // Older owner edits stored size lists in the description field.
+    // Keep later prose and structured variant edits authoritative.
+    const sizes = override.description?.match(/^500ml\s+(?:ksh\s*)?(\d+)\s+1L\s+(?:ksh\s*)?(\d+)(?:\s+Benefits:[\s\S]*)?$/i);
+    if (sizes && base && ['sunflower-oil', 'shea-nut-oil', 'sesame-seed-oil'].includes(product.slug)) {
+      product.description = base.description;
+      product.variants = override.variants ?? ['500ml','1L'].map((size, i) => {
+        const priceValue = Number(sizes[i + 1]);
+        return { size, priceValue, price: 'KSh ' + priceValue.toLocaleString('en-KE') };
+      });
+    }
+    if (target.slug === 'body-scrubs' && target.description === 'Owner-managed Essenshea products.') {
+      target.description = 'Explore exfoliating scrubs for face and body, including our turmeric blend.';
+      target.tag = 'Face and body';
+      if (target.image === '/assets/images/essenshea-logo.jpg' && product.image) target.image = product.image;
+    }
+    if (product.slug === '300g-turmeric-face-and-body-scrub' && product.description?.endsWith(' - add product as by order')) {
+      product.description = 'A turmeric scrub for face and body. The 300 g size gives you one exfoliating blend for both, with a focus on removing excess oil and surface build-up.';
+    }
     // An override owns one canonical listing, including when moving a base product.
     for (const category of categories) category.products = (category.products || []).filter(item => item.slug !== override.product_slug);
     target.products.push(product);

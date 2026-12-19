@@ -1087,14 +1087,14 @@
           "stock": null,
           "variants": [
             {
+              "priceValue": 1300,
               "size": "500ml",
-              "price": "KSh 1,200",
-              "priceValue": 1200
+              "price": "KSh 1,300"
             },
             {
+              "priceValue": 2100,
               "size": "1L",
-              "price": "KSh 1,550",
-              "priceValue": 1550
+              "price": "KSh 1,100"
             }
           ]
         },
@@ -1108,14 +1108,14 @@
           "stock": null,
           "variants": [
             {
+              "priceValue": 800,
               "size": "500ml",
-              "price": "KSh 1,050",
-              "priceValue": 1050
+              "price": "KSh 800"
             },
             {
+              "priceValue": 1450,
               "size": "1L",
-              "price": "KSh 1,450",
-              "priceValue": 1450
+              "price": "KSh 1,450"
             }
           ]
         },
@@ -1123,15 +1123,20 @@
           "name": "Sunflower Oil",
           "slug": "sunflower-oil",
           "image": "../Essenshea_Catalogue/Carrier_Oils/images/sunflower_oil.jpg",
-          "description": "A light base for body oils and whipped butters. Ask Essenshea to confirm the one-litre price.",
+          "description": "A light base for body oils and whipped butters. Choose a half-litre for smaller blends or a litre for larger batches.",
           "price": "Price on request",
           "priceValue": null,
           "stock": null,
           "variants": [
             {
+              "priceValue": 800,
               "size": "500ml",
-              "price": "KSh 900",
-              "priceValue": 900
+              "price": "KSh 800"
+            },
+            {
+              "priceValue": 1450,
+              "size": "1L",
+              "price": "KSh 1,450"
             }
           ]
         },
